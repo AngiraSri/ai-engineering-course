@@ -24,9 +24,19 @@
 
 **C#/.NET analogy:** <the closest equivalent — or explicitly "no clean analogy" and why>
 
+**Picture / analogy:** <one small ASCII flow or table, and a plain-life analogy>
+
 **Why it matters:** <where this shows up in real AI engineering work>
 
 <Repeat per concept.>
+
+---
+
+## Where this is in my work
+
+<Where these concepts live in Insights 2.0 / Library Signals: file, config, ticket. Real, checked against the code.>
+
+**Idea to propose (optional):** <an improvement this episode suggests for our code, and who to raise it with. Changes go through a ticket + PR in a work session.>
 
 ---
 

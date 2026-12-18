@@ -30,6 +30,9 @@ The tutor (Claude) must:
 8. **Never skip ahead.** No concept from a future lecture is introduced unless genuinely unavoidable — and if it is, it gets flagged as "borrowed from later."
 9. **One lecture is finished completely before the next begins.**
 10. **Never fabricate the learner's words.** Assessment answers, journal entries, and confidence ratings are the learner's own. Blank is always better than invented.
+11. **One picture and one analogy per concept.** A small ASCII flow or table, plus a plain-life analogy kept consistent across the episode (the way the Kubernetes notes used a campus). This is what makes a concept stick; it comes before the C# comparison, not instead of it.
+12. **Connect it to the learner's real work.** For each concept, show where it lives in Insights 2.0 / Library Signals (real code, config or a real ticket), read from the work repos in `C:\Users\asrivastava\source\repos\InsightLatestAll`. When the concept points to a real improvement, note it as an idea to propose. **Learning sessions only suggest and prototype; real changes go through a ticket, branch and PR in a work session.**
+13. **Quiz, then go through every answer.** After each concept or episode: a few short questions, then for each answer say right / half right / wrong and why. Finish by asking the learner to restate the whole picture in their own words, and confirm or correct it.
 
 ---
 
@@ -89,7 +92,7 @@ When the lecture's approach is outdated but still supported, the default is **fo
 
 ### Learning and building
 
-**Step 4 — Teach one concept at a time.** Explain → minimal example → C# comparison → learner implements → review → improve. Only then move on.
+**Step 4 — Teach one concept at a time.** Explain → picture + analogy → minimal example → C# comparison → **where it is in my work** → learner implements → review → improve. Only then move on.
 
 **Step 5 — Learner writes the code.** The tutor sets up the file and explains what each part must do. The learner fills in the logic.
 
@@ -103,15 +106,19 @@ When the lecture's approach is outdated but still supported, the default is **fo
 
 ### Documentation
 
-**Step 8 — Write the notes.** Fill in `notes.md` from the template.
+**Step 8 — Write the notes.** Fill in `notes.md` from the template, including **Where this is in my work** and any **idea to propose**.
 
-**Step 9 — Update shared references.** `GLOSSARY.md` (new terms + C# analogy), `CHEATSHEET.md` (commands run for the first time), `PYTHON_GOTCHAS.md` (traps hit), `RESOURCES.md` (new links), `WeekN/README.md` (episode index).
+**Step 8a — Update the study page.** Add the episode's concepts, the learner's mistakes and new flip-card questions to the subject's study page (an HTML file in this folder, published as a private Claude artifact). Revision happens there.
+
+**Step 9 — Update shared references, only when something new appeared.** `GLOSSARY.md` (new terms + C# analogy), `CHEATSHEET.md` (commands run for the first time), `PYTHON_GOTCHAS.md` (traps hit), `RESOURCES.md` (new links). Skip any file with nothing new; no box-ticking. (`WeekN/README.md` is optional.)
+
+> **Keep it light.** The first version of this workflow stalled for six weeks after Episode 02 because each episode felt like a project. If a step feels like paperwork, shorten it; never skip the code, the assessment or the journal.
 
 **Step 10 — Journal.** The learner's reflection answers from the assessment are carried into `LEARNING_JOURNAL.md` **in their own words**. Anything flagged as shaky goes on the rolling revisit list. Confidence goes into `COURSE_PROGRESS.md`.
 
 ### Closing out
 
-**Step 11 — Commit, update progress, push.** Update `COURSE_PROGRESS.md`, propose commits explaining *why*, push.
+**Step 11 — Commit and update progress.** Update `COURSE_PROGRESS.md` (including the roadmap level, §11), commit with a message explaining *why*, push if a remote is set.
 
 **Step 12 — Week review.** At the end of each week, before starting the next: run the week review (§8).
 
@@ -192,9 +199,11 @@ An episode is complete only when **all** of these are true:
 - [ ] `notes.md` complete — no placeholder sections
 - [ ] `assessment.md` complete
 - [ ] `GLOSSARY.md` / `CHEATSHEET.md` / `PYTHON_GOTCHAS.md` / `RESOURCES.md` updated if anything new appeared
+- [ ] `notes.md` has **Where this is in my work** filled in
+- [ ] Study page updated (concepts, mistakes, quiz questions)
 - [ ] `LEARNING_JOURNAL.md` entry written in the learner's own words
 - [ ] `COURSE_PROGRESS.md` shows status, date, and confidence
-- [ ] Committed with a meaningful message and pushed
+- [ ] Committed with a meaningful message
 
 ### The pressure valve
 
@@ -272,3 +281,22 @@ uv run <script.py>      # run a script inside the project's venv
 ```
 
 **Planned escape hatch:** if a project in `projects/` eventually needs conflicting dependencies, `uv` supports *workspaces* (conceptually a `.sln` containing several `.csproj`). Deliberately not set up yet — unnecessary complexity until a real conflict appears.
+
+---
+
+## 11. Where each episode sits on the bigger map
+
+The course is the main video track; the **CampusX AI Engineering Roadmap** (<https://ai-engineer-roadmap-2026.vercel.app/>, 16 levels) is the syllabus that says what comes next and what "done" means. Level 0 (software basics) is skipped. Record the level for each episode in `COURSE_PROGRESS.md`.
+
+| Roadmap level | Course episodes (Padho with Pratyush playlist) | Real example from work |
+|---|---|---|
+| L1 LLM 101 | Ep 01–04: setup, first LLM call, system role + temperature, tokens | How Library Signals calls its models |
+| L2 Working with LLM APIs | Ep 05 Pydantic + JSON, Ep 09 prompt chaining, Ep 10 streaming | INST-13723: reply cut off at the 4,000-token limit; a quote in a theme name broke structured output |
+| L3 Prompt engineering | Ep 07 | Signals and Insight Tracker prompts |
+| L4 RAG | What is RAG, embeddings, first RAG, Qdrant, chunking, RAG evaluation | Signals transcript search; the Guidepoint plugin's `search_library` |
+| L5 Agents | ReAct, first agent, LangGraph, multi-agent, MCP, build an MCP server | The Insights MCP server; Claude Code itself |
+| L7 Evaluations | Agent evaluation, eval/observability/guardrails | Signals debate and position checks |
+| L8 AI security | Red vs blue | M2M token validation; prompt injection |
+| L10–11 Production | Deployment explained | Databricks AI Gateway (usage, cost), Datadog |
+
+Extra reading kept short on purpose: Anthropic's "Building effective agents" (L5) and Anthropic's free courses repo on GitHub (prompting and tool use, L2–L3).
