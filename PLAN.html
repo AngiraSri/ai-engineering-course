@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI engineering plan</title>
+<meta name="claude:search" content="A personal day-by-day study plan for learning AI engineering: today's and tomorrow's session at the top, a four-week schedule of weekday sessions with done checkboxes, and a six-month outline by roadmap level. Dates are worked out from a start date and days off, so missed days shift the plan instead of piling up. A study planner, syllabus and habit tracker in one page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecebe7);--mute:light-dark(#55554f,#a9a8a2);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#c4c4bf,#3a3a37);--yel:#ffe600;--card:light-dark(#f3f3f1,#222220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:700;margin:0 0 6px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
+h3{font-size:19px;line-height:1.25;margin:0}
+p{margin:0 0 10px;max-width:70ch}
+a{color:inherit;text-underline-offset:3px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+nav.scroll{overflow-x:auto;max-width:100%;display:flex;gap:18px;white-space:nowrap;font-size:15px;padding-bottom:4px}
+nav.scroll a{flex:none}
+.top{background:var(--plane)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.day{background:var(--bg);padding:22px;display:flex;flex-direction:column;gap:12px}
+.day.today{background:var(--yel);color:#111}
+.day.today .mute{color:#3d3d00}
+.when{font-size:15px;font-weight:500}
+.day h3{font-size:clamp(22px,2.6vw,28px);line-height:1.1}
+dl{display:grid;grid-template-columns:8.5em 1fr;gap:6px 12px;margin:0}
+dt{font-weight:700;font-size:14px;padding-top:2px}
+dd{margin:0}
+.fallback{border-top:1px solid currentColor;padding-top:10px;font-size:15px}
+.fallback b{display:block}
+button,input{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:8px 16px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-weight:700}
+.btn:focus-visible,input:focus-visible,.tick:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.day.today .btn{background:#111;color:var(--yel);border-color:#111}
+.status{font-size:14px;margin-top:14px}
+.week{margin-top:34px}
+.week h3{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.week h3 span{font-weight:400;font-size:15px;color:var(--mute)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row.done{opacity:.62}
+.row.istoday{background:linear-gradient(90deg,var(--yel) 0 6px,transparent 6px);padding-left:14px}
+.row .d{font-weight:700}
+.row .d small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.row h4{margin:0 0 4px;font-size:18px}
+.grid4,dd,.month li,.month p{overflow-wrap:break-word}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px 20px;font-size:15px}
+.grid4 b{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.tick{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}
+.tick input{width:22px;height:22px;accent-color:#111}
+.wkend{padding:14px 0;color:var(--mute);font-size:15px;border-bottom:1px solid var(--line)}
+.months{display:grid;gap:0}
+.month{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:22px 0;border-top:2px solid var(--ink)}
+.month .lv{font-size:14px;color:var(--mute)}
+.month ul{margin:6px 0 0;padding-left:18px}
+.month li{margin-bottom:4px}
+.bar{display:flex;height:14px;margin:14px 0 4px;background:var(--plane)}
+.bar i{display:block;background:var(--ink)}
+.bar i.y{background:var(--yel)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.rules div{background:var(--card);padding:18px}
+pre{background:var(--card);padding:12px;overflow-x:auto;font-size:14px}
+code{overflow-wrap:anywhere}
+.offs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.offs input{min-height:44px;padding:6px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);padding:4px 4px 4px 10px;font-size:14px}
+.chip button{min-height:32px;min-width:32px;border:0;background:transparent;color:inherit;cursor:pointer;font-size:18px}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:500;min-height:32px}
+.qa li{margin-bottom:10px}
+@media(max-width:640px){.row,.month{grid-template-columns:1fr;gap:6px}dl{grid-template-columns:1fr;gap:0 0}dt{padding-top:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>My AI engineering plan</h1>
+      <p class="mute">Weekdays: one 45–60 minute session. Weekends: a short revision of that week. Missed or off days push the plan forward; nothing piles up.</p>
+    </div>
+    <nav class="scroll" aria-label="Sections"><a href="#today">Today</a><a href="#weeks">Four weeks</a><a href="#months">Six months</a><a href="#how">How it works</a></nav>
+  </div>
+</header>
+
+<section class="band top" id="today">
+  <div class="wrap">
+    <div class="pair" id="pair"><div class="day today"><p>Loading today…</p></div></div>
+    <p class="status" id="status">Progress is being loaded.</p>
+  </div>
+</section>
+
+<section class="band" id="weeks">
+  <div class="wrap">
+    <h2>The first four weeks, day by day</h2>
+    <p class="mute">Watch the episode or read the doc any time that day; the session itself is the concept, the work example and the small build. Dates move when you take a day off or skip a day.</p>
+    <div id="plan"></div>
+  </div>
+</section>
+
+<section class="band" id="months" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Six months, essentials only</h2>
+    <p class="mute">The CampusX roadmap (286 sessions) is the checklist of what exists, not the schedule. Each month takes only what is needed, with a real example from Insights 2.0 or Library Signals.</p>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <p class="small mute" id="barlabel"></p>
+    <div class="months" id="monthlist"></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How the plan stays light</h2>
+    <div class="rules">
+      <div><h3>A session</h3><p>Quick recap quiz, then one concept: picture and analogy, the C# comparison, where it lives at work. You write the code. Quiz, every answer gone through. Notes and the study page last.</p></div>
+      <div><h3>A busy day</h3><p>Do the 10-minute version on the card. It counts: tick the session done, or leave it and it waits for the next weekday. Either way no day is fully skipped and nothing is ever late.</p></div>
+      <div><h3>A holiday</h3><p>Add the date below (or ask Claude to add it to the plan's list). Every session from that day on moves to the next free weekday.</p>
+        <div class="offs"><label for="offdate" class="small">Day off</label><input type="date" id="offdate"><button class="btn" id="addoff" type="button">Add</button></div>
+        <div class="offs" id="offlist"></div>
+      </div>
+    </div>
+    <details>
+      <summary>For Claude: where the dates come from</summary>
+      <p class="small">In this page's source, <code>START</code> is the first weekday session and <code>DAYS_OFF</code> lists planned holidays (YYYY-MM-DD). Change one line, republish. Sessions not yet done are laid out from today onward on free weekdays; done ones keep the day they were ticked.</p>
+<pre>const START = "2026-12-21";
+const DAYS_OFF = [];</pre>
+    </details>
+    <p class="small mute" style="margin-top:20px">Main track: <a href="https://www.youtube.com/playlist?list=PLW4OpyGE0RdY">Padho with Pratyush, AI Engineer course (43 videos)</a>. Syllabus: <a href="https://ai-engineer-roadmap-2026.vercel.app/">CampusX AI Engineering Roadmap</a>. Course repo: <code>Baisc AI Learning/</code> (source of this page: <code>PLAN.html</code>).</p>
+  </div>
+</section>
+
+<script>
+{
+/* ---- The two lines to change for holidays ---- */
+const START = "2026-12-21";
+const DAYS_OFF = [];
+
+const PL = "https://www.youtube.com/playlist?list=PLW4OpyGE0RdY";
+const AD = "https://docs.claude.com/en/docs/";
+const OA = "https://platform.openai.com/docs/guides/";
+
+/* Each session: id, src (episode/reading), url, len, concept, lv (roadmap), work, build, ten (10-min fallback), q (weekend quiz) */
+const S = [
+ {id:"s01",src:"Ep 03: System role + temperature",len:"27 min",url:PL,lv:"L1",
+  concept:"Message roles (system, user, assistant) and temperature: who sets the rules, and how random the answer is.",
+  work:"Signals' llm_router.py passes a separate system= prompt on every call. Temperature was removed from every Signals call site because Claude 5.5 rejects non-default values (INST-13078, claude_models.py). First Take's OpenAIService.cs still sets DefaultTemperature / SummaryOnlyTemperature.",
+  build:"Same prompt at temperature 0, 0.7 and 1.2, three runs each; write down what changes.",
+  ten:"Watch the first 10 minutes of Ep 03 and write one line: what a system message is for.",
+  q:[["What does the system message do that a user message doesn't?","It sets standing rules and persona for the whole conversation; the model weighs it above the user turn."],["Why might a newer model reject temperature?","Reasoning models (Claude 5.5, some OpenAI reasoning models) control sampling themselves; non-default values return an error."]]},
+ {id:"s02",src:"Ep 04: Tokens explained",len:"40 min",url:PL,lv:"L1",
+  concept:"Tokens, the context window and max tokens: what you pay for and where answers get cut off.",
+  work:"INST-13723: a reply was cut off at the 4,000-token limit. Signals records input/output tokens and stop_reason on every call (LLMResponse in llm_router.py) so a cut-off answer is never cached.",
+  build:"Count tokens with tiktoken; set max_tokens to 20 and print finish_reason.",
+  ten:"Paste one paragraph into the OpenAI tokenizer page and note words vs tokens.",
+  q:[["A reply ends mid-sentence. What field tells you why?","finish_reason (OpenAI) or stop_reason (Anthropic) = length / max_tokens."],["Roughly how many tokens is 100 English words?","About 130 — a token is about three-quarters of a word."]]},
+ {id:"s03",src:"Reading: Choosing a model (Anthropic models overview, OpenAI models page)",len:"20 min",url:AD+"about-claude/models/overview",lv:"L1",
+  concept:"Picking a model: quality vs speed vs cost, and why one app uses more than one model.",
+  work:"Signals config.py: DEFAULT_LLM_MODEL is Sonnet 5.5 for heavy work, RELEVANCE_LLM_MODEL is Haiku 5.5 for short, cheap checks. First Take calls through the Databricks AI Gateway (DatabricksAiGateway.cs).",
+  build:"Run one prompt on two OpenAI models; print tokens, time taken and cost per call.",
+  ten:"Read the models overview table and pick which model you would use for a one-line relevance check, and why.",
+  q:[["When is the small model the right choice?","Short, fixed-format, high-volume tasks (classification, relevance) where speed and cost matter more than depth."],["Name two costs besides the price per token.","Latency, and output tokens (usually priced higher than input)."]]},
+ {id:"s04",src:"Ep 05: Pydantic + JSON",len:"40 min",url:PL,lv:"L2",
+  concept:"Structured output: making the model return data your code can trust, and checking it with Pydantic (think C# record + validation).",
+  work:"Signals debate_positions.py pulls a JSON object out of the reply with json.loads and retries twice when it's unreadable. First Take sends a JSON schema as response_format (AddResponseFormatToRequest). A quote in a theme name once broke structured output (INST-13723).",
+  build:"A Pydantic model for a 'theme' (name, summary, sentiment); parse a model reply into it and handle a bad reply.",
+  ten:"Write the Pydantic class only, no API call.",
+  q:[["What does Pydantic add over json.loads?","Type checking and validation into a typed object, with clear errors — like deserializing into a C# class with data annotations."],["Prompt-only JSON vs a JSON schema in the API: which is safer?","The schema (structured outputs): the API enforces the shape; prompt-only JSON can still come back malformed."]],
+  idea:"Idea to propose: schema-enforced structured output for Signals' debate position scorer instead of parsing JSON from free text."},
+ {id:"s05",src:"Ep 06: First AI mini project (first half, 0–27 min)",len:"27 min",url:PL,lv:"L2",
+  concept:"Putting a call, a system prompt and structured output together into one small app.",
+  work:"Compare its shape with Signals' services/: one module per job, every call going through one router.",
+  build:"Start the mini project: the input, the prompt and the typed output.",
+  ten:"Watch 10 minutes and sketch the app's flow as three boxes.",
+  q:[["Why route every LLM call through one module?","One place for model choice, logging, token counts, retries and provider changes."],["What did the mini project's system prompt need to say?","The role, the task, and the exact output format."]]},
+ {id:"s06",src:"Ep 06: First AI mini project (second half, 27–54 min)",len:"27 min",url:PL,lv:"L2",
+  concept:"Finishing a small app end to end, including the unhappy path.",
+  work:"Signals refuses to cache an answer that was cut off (stop_reason) and raises LLMRefusalError on a refusal: the unhappy path is real code.",
+  build:"Finish the mini project; add one check for a cut-off or unreadable reply.",
+  ten:"Run what you have and write down one thing that could go wrong.",
+  q:[["Name two ways an LLM call can 'succeed' but still be wrong.","Cut off at max tokens; a refusal; malformed JSON; an off-topic answer."],["Where would you log token usage?","In the one module every call goes through."]]},
+ {id:"s07",src:"Ep 07: Prompt engineering in 30 min",len:"36 min",url:PL,lv:"L3",
+  concept:"Prompt techniques: clear instructions, examples (few-shot), delimiters, step-by-step.",
+  work:"Read the prompt Signals' debate position scorer sends (debate_positions.py) and mark which techniques it uses.",
+  build:"Take one weak prompt; improve it twice; compare the three outputs side by side.",
+  ten:"Rewrite one prompt you used this week with a clear output format.",
+  q:[["What is few-shot prompting?","Showing the model a few input→output examples in the prompt so it copies the pattern."],["Why put delimiters around pasted text?","So the model can tell your instructions from the data, which also blunts injected instructions."]]},
+ {id:"s08",src:"Reading: Prompt caching (Anthropic + OpenAI docs)",len:"20 min",url:AD+"build-with-claude/prompt-caching",lv:"L3",
+  concept:"Prompt caching: a long, unchanging prompt prefix is billed cheaply after the first call. Put the stable part first.",
+  work:"Signals marks cache_control in llm_router.py, chat_stream.py, agent_loop.py and batch_synthesis.py, and tracks cache_read_input_tokens.",
+  build:"Send a 1,500-token prompt twice with OpenAI; print usage.prompt_tokens_details.cached_tokens.",
+  ten:"Read the 'how it works' part of one caching doc; write one line on why order matters.",
+  q:[["Why must the unchanging part go first?","The cache matches on a prefix; anything that changes early breaks the match."],["Which Signals field shows a cache hit?","cache_read_input_tokens on LLMResponse."]]},
+ {id:"s09",src:"Ep 09: Prompt chaining",len:"41 min",url:PL,lv:"L2",
+  concept:"Prompt chaining: split one big task into steps, each a small call whose output feeds the next.",
+  work:"Signals builds narratives in steps (pipeline/, synthesis.py, narrative_builder.py) instead of one giant prompt.",
+  build:"A two-step chain: summarise a transcript excerpt, then extract themes from the summary.",
+  ten:"Draw the steps of one Signals flow as a chain of boxes.",
+  q:[["Why chain instead of one big prompt?","Each step is simpler, testable and cheaper to retry; you can check output between steps."],["What is the cost of chaining?","More calls: more latency and more tokens."]]},
+ {id:"s10",src:"Ep 10: Streaming + OpenAI streaming doc",len:"19 + 10 min",url:PL,lv:"L2",
+  concept:"Streaming: send tokens to the user as they arrive, so a long answer feels fast.",
+  work:"Ask-the-Analyst streams over Server-Sent Events: chat.py returns a StreamingResponse with text/event-stream; the docs assistant streams too.",
+  build:"Stream a reply to the console token by token; time the first token vs the whole reply.",
+  ten:"Open chat.py in Signals and find the event_stream function.",
+  q:[["What gets faster with streaming, and what doesn't?","Time to first token gets faster; total time and cost stay the same."],["What is SSE in C# terms?","A long-lived HTTP response written in chunks, like an IAsyncEnumerable pushed to the browser."]]},
+ {id:"s11",src:"Reading: Errors, retries and rate limits (Anthropic errors, OpenAI error codes)",len:"20 min",url:AD.replace("docs/","")+"api/errors",lv:"L2",
+  concept:"Failure handling: which errors to retry (429, 5xx, overloaded), which never to retry (400), and backoff.",
+  work:"Signals retries an unreadable scorer reply twice (_REPLY_ATTEMPTS) and treats a refusal as its own error. Compare with Polly retry policies in .NET.",
+  build:"Wrap a call in a retry with exponential backoff; force a 400 and show it is not retried.",
+  ten:"List which HTTP codes you'd retry and which you wouldn't.",
+  q:[["Why not retry a 400?","The request itself is wrong; it will fail the same way every time."],["What is the .NET tool you'd reach for?","Polly (or Microsoft.Extensions.Http.Resilience)."]]},
+ {id:"s12",src:"Reading: Tool use / function calling (Anthropic + OpenAI)",len:"25 min",url:AD+"agents-and-tools/tool-use/overview",lv:"L2",
+  concept:"Tool calling: the model asks your code to run a function, you run it and send back the result.",
+  work:"Signals agent_tools.py defines search_transcripts, get_capiq_snapshot, get_clinical_trials and dispatches them locally (dispatch_tool).",
+  build:"One tool (get_weather or lookup_company) with a JSON schema; complete the full call → run → reply loop.",
+  ten:"Read the tool-use overview's first example and label who runs the function.",
+  q:[["Does the model run your function?","No. It returns a request to call it; your code runs it and sends the result back."],["What describes a tool to the model?","Its name, description and a JSON schema for the arguments."]]},
+ {id:"s13",src:"Ep 08: ReAct, intro to AI agents",len:"38 min",url:PL,lv:"L5 preview",
+  concept:"ReAct: reason, act (call a tool), observe, repeat — the loop at the heart of an agent.",
+  work:"Signals agent_loop.py is the agentic Ask-the-Analyst: one agent, several tools, a loop, streamed to the UI. It is feature-flagged next to the classic pre-fetch path.",
+  build:"Turn yesterday's single tool call into a loop that stops when the model gives a final answer (max 5 turns).",
+  ten:"Read the docstring at the top of agent_loop.py and draw the loop.",
+  q:[["What stops an agent loop from running forever?","A turn limit and a stop condition (the model answers without a tool call)."],["Why keep the classic path behind a feature flag?","To compare and roll back safely: the agent path is slower and less predictable."]]},
+ {id:"s14",src:"Ep 11: The challenge + Personal portfolio AI (mini project)",len:"10 + 31 min",url:PL,lv:"L2",
+  concept:"A small, complete LLM app from the pieces so far: prompt, structured output, streaming, errors.",
+  work:"Think of one small internal helper for your team that this shape would fit; write it down as an idea.",
+  build:"Start your own version of the portfolio assistant (or the helper above).",
+  ten:"Watch the 10-minute challenge video and write your app's one-line goal.",
+  q:[["Which pieces from weeks 1–3 does the project use?","System prompt, structured output, streaming, error handling."],["What would you log in production?","Model, tokens in/out, latency, stop reason, errors."]]},
+ {id:"s15",src:"Roadmap L3 project: optimise a real prompt (+ optional: Week 2 project review, 18 min)",len:"—",url:"https://ai-engineer-roadmap-2026.vercel.app/",lv:"L3",
+  concept:"Improving a prompt with evidence: a few fixed test inputs, compare before and after.",
+  work:"Pick a Signals-style prompt (theme extraction from a transcript excerpt). Use made-up or public text only, never client data.",
+  build:"Five test inputs, the original prompt and your best version; score both with a simple checklist.",
+  ten:"Write the five test inputs only.",
+  q:[["Why fixed test inputs?","So 'better' is measured, not felt; the same inputs every time."],["What is this the first step towards?","Evaluations (roadmap L7)."]]},
+ {id:"s16",src:"Ep 12: What is RAG",len:"29 min",url:PL,lv:"L4",
+  concept:"RAG: find the relevant text first, then give it to the model to answer from.",
+  work:"Ask-the-Analyst's classic path pre-fetches transcripts before answering (analyst_chat.py); the Guidepoint plugin's search_library does retrieval for Claude.",
+  build:"Fake RAG: pick the right paragraph from five by keyword, put it in the prompt, answer.",
+  ten:"Draw RAG as three boxes: question → search → answer.",
+  q:[["What problem does RAG solve?","The model doesn't know your private or recent data; you give it the relevant part at question time."],["RAG vs fine-tuning for new facts?","RAG: cheaper, current, citable. Fine-tuning teaches style, not fresh facts."]]},
+ {id:"s17",src:"Ep 13: Embeddings without maths",len:"26 min",url:PL,lv:"L4",
+  concept:"Embeddings: text turned into a list of numbers so 'similar meaning' becomes 'close together'.",
+  work:"Signals embedding.py uses OpenAI text-embedding-3-large and stores vectors in Postgres with pgvector.",
+  build:"Embed six sentences; print cosine similarity for each pair; check the closest pair makes sense.",
+  ten:"Read the docstring of embedding.py and list what it handles.",
+  q:[["What does cosine similarity measure?","How close two vectors point in the same direction — closeness in meaning."],["Can you compare vectors from two different embedding models?","No. Each model has its own space; mix them and the scores mean nothing."]]},
+ {id:"s18",src:"Ep 14: Build your first RAG system",len:"20 min",url:PL,lv:"L4",
+  concept:"A real RAG loop: chunk, embed, store, search by similarity, answer with sources.",
+  work:"Signals search: chunks have chunk_index and chunk_text; answers come back with sources (the 'sources' SSE event in agent_loop.py).",
+  build:"RAG over 3–4 public pages: embed chunks, top-3 search, answer with the chunk ids cited.",
+  ten:"Write the five steps of RAG from memory.",
+  q:[["Why return sources with the answer?","So people can check it; it is also how you spot retrieval failures."],["Where does RAG usually fail first?","Retrieval: the right chunk never reaches the prompt."]]},
+ {id:"s19",src:"Ep 15: Qdrant vector database",len:"31 min",url:PL,lv:"L4",
+  concept:"Vector databases: store and search millions of vectors fast. We use pgvector/Azure, not Qdrant (LEARNING_GUIDE §3).",
+  work:"Signals keeps vectors in Postgres via pgvector, next to the rest of its data: one database instead of two.",
+  build:"Move yesterday's vectors into a store (Chroma or pgvector in Docker) and search there.",
+  ten:"Write when you'd choose pgvector over a separate vector DB.",
+  q:[["Why might a team keep vectors in Postgres?","One database to run, join with normal tables, transactions; good up to large scale."],["What does a vector DB index (e.g. HNSW) trade away?","A little accuracy (approximate search) for a lot of speed."]]},
+ {id:"s20",src:"Chunking strategies for RAG",len:"29 min",url:PL,lv:"L4",
+  concept:"Chunking: how you cut documents decides what can be found. Size, overlap, and cutting on structure.",
+  work:"Signals config.py sets CHUNK_SIZE = 1000 and embedding.py chunks with overlap.",
+  build:"Chunk one transcript-like text at 300, 1000 and 2000 characters; run the same question; compare the hits.",
+  ten:"Write what goes wrong with chunks that are too small, and too big.",
+  q:[["Too-small chunks cause…?","Lost context: the answer is split across chunks."],["Why overlap chunks?","So a sentence at a boundary still appears whole in one chunk."]]}
+];
+
+const MONTHS = [
+ {n:1,t:"LLM basics, APIs, structured output, prompting",lv:"Roadmap L1–L3",from:0,
+  items:["Ep 03–11 of the playlist, plus short docs on model choice, caching, errors and tool calling (the four weeks above)","Optional: 'Why can't LLMs do basic maths' (21 min)","Project: optimise a real prompt (L3)"],
+  work:"Signals' llm_router.py and claude_models.py; First Take's OpenAIService.cs and the Databricks AI Gateway"},
+ {n:2,t:"RAG and embeddings",lv:"Roadmap L4",from:20,
+  items:["Multi-tenant RAG (37 min)","RAG evaluation (43 min, split over two days)","Reading: hybrid search (keywords + vectors) and reranking","Optional: 'I converted my 60-hour DSA playlist to a RAG' (17 min)","Project: a small hybrid search over public transcripts or docs (L4)"],
+  work:"Signals transcript search (embedding.py, pgvector, CHUNK_SIZE); who may see which documents — the Insights MCP server's entitlement.py"},
+ {n:3,t:"Agents, MCP and context engineering",lv:"Roadmap L5–L6",from:40,
+  items:["Our first AI agent (34 min); LangGraph explained (19 min) and implemented (41 min)","Restaurant agent: design (19 min) and build (47 min)","Multi-agent systems: intro (21 min) and build (36 min)","MCP explained (13 min); build your own MCP server (12 min)","Coding agent: design (12 min) and build (30 min)","Reading: Anthropic 'Building effective agents' and 'Effective context engineering for AI agents'"],
+  work:"Signals agent_loop.py and agent_tools.py; the Insights MCP server (first-take-api/Insights.Mcp); Claude Code itself"},
+ {n:4,t:"Evaluations and AI security",lv:"Roadmap L7–L8",from:60,
+  items:["Agent evaluation (25 min)","Evals, observability and guardrails in practice (30 min)","Blue team vs red team (21 min)","Reading: OWASP Top 10 for LLM applications","Project: a small eval set for one prompt, run on every change"],
+  work:"The Insights MCP server's eval files (files/eval/*-eval.json); Signals' debate position checks; prompt injection through tool and web results; M2M token validation"},
+ {n:5,t:"Production: system design, LLMOps, managed platforms",lv:"Roadmap L9–L11",from:80,
+  items:["Deployment explained (16 min)","Reading: Databricks AI Gateway (usage tracking, rate limits, cost)","Write a one-page AI system design for a feature you know (L9 project)","LLMOps: versioned prompts, evals in CI, monitoring; ties back to the Kubernetes notes"],
+  work:"Signals databricks_gateway.py and cost tracking (cost_usd per model in admin.py, cost_alerts.py); Datadog; the AKS setup from the Kubernetes notes"},
+ {n:6,t:"A real project, plus a light look at multimodal and fine-tuning",lv:"Roadmap L12–L14",from:100,
+  items:["One real project end to end, proposed as an idea at work (prototype only; real changes go through a ticket and PR)","Reading: images and documents as input (multimodal basics)","Reading: when fine-tuning is worth it, and when prompting or RAG is enough","Revision: 'Watch this before any AI eng interview' (30 min); NeonLearn course as later revision"],
+  work:"Pick from the ideas collected along the way (for example schema-enforced output for the debate scorer, or an eval set for the MCP tools)"}
+];
+
+/* ---- dates (local, never UTC) ---- */
+const pad = n => String(n).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse = s => {const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const add = (d,n) => {const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const isWknd = d => d.getDay()===0||d.getDay()===6;
+const fmt = (d,o) => d.toLocaleDateString(undefined,o||{weekday:"short",day:"numeric",month:"short"});
+const monday = d => add(d,-((d.getDay()+6)%7));
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+/* ---- state: done = {sid: "YYYY-MM-DD"}, off = Set of dates ---- */
+const st = {done:{}, off:new Set()};
+let mode = "local", db = null, col = null;
+const LK = "ai-plan-v1";
+const loadLocal = () => {try{const j=JSON.parse(localStorage.getItem(LK)||"{}");st.done=j.done||{};st.off=new Set(j.off||[])}catch(e){}};
+const saveLocal = () => {try{localStorage.setItem(LK,JSON.stringify({done:st.done,off:[...st.off]}))}catch(e){}};
+
+/* ---- the schedule: done sessions stay on their day; the rest flow onto free weekdays from today ---- */
+function schedule(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const off = new Set([...DAYS_OFF,...st.off]);
+  const free = d => !isWknd(d) && !off.has(iso(d));
+  const doneToday = S.some(s=>st.done[s.id]===iso(today));
+  let cur = parse(START) > today ? parse(START) : today;
+  if (doneToday && iso(cur)===iso(today)) cur = add(cur,1);
+  const map = {};
+  for (const s of S) {
+    if (st.done[s.id]) { map[s.id]=parse(st.done[s.id]); continue; }
+    while(!free(cur)) cur = add(cur,1);
+    map[s.id]=new Date(cur); cur = add(cur,1);
+  }
+  /* virtual session n (beyond the 20) for month start dates */
+  const nth = n => {let c=new Date(cur), k=n-S.length; while(true){ if(free(c)){ if(k<=0) return c; k--; } c=add(c,1);} };
+  return {today, off, free, map, nth};
+}
+
+function dayCard(d, label, sch, isToday){
+  const k = iso(d), cls = "day"+(isToday?" today":"");
+  const head = `<div class="when">${esc(label)} · ${esc(fmt(d,{weekday:"long",day:"numeric",month:"long"}))}</div>`;
+  const s = S.find(x=>iso(sch.map[x.id])===k);
+  if (s) {
+    const done = !!st.done[s.id];
+    return `<article class="${cls}">${head}<h3>${esc(s.src)}</h3>
+      <dl><dt>Before the session</dt><dd>${s.url===PL?`Watch it any time today on <a href="${PL}">the playlist</a>`:`Read <a href="${s.url}">${esc(s.src.replace(/^Reading: /,""))}</a>`} (${esc(s.len)})</dd>
+      <dt>Concept</dt><dd>${esc(s.concept)}</dd>
+      <dt>At work</dt><dd>${esc(s.work)}</dd>
+      <dt>Done today means</dt><dd>${esc(s.build)} Quiz answered and gone through; a few lines of notes.</dd></dl>
+      <div class="fallback"><b>Busy day? 10 minutes</b>${esc(s.ten)}</div>
+      <div><button class="btn" type="button" data-toggle="${s.id}">${done?"Done ✓ (undo)":"Mark done"}</button></div></article>`;
+  }
+  if (k==="2026-12-19") return `<article class="${cls}">${head}<h3>Optional, light</h3><p>Either ten minutes of Kubernetes flip cards (the Kubernetes study notes), or watch Ep 03 "System role + temperature" (27 min) so Monday starts with it fresh. Or nothing at all.</p></article>`;
+  if (d < parse(START)) return `<article class="${cls}">${head}<h3>Nothing planned</h3><p>The first session is on ${esc(fmt(parse(START),{weekday:"long",day:"numeric",month:"long"}))}: Ep 03, system role and temperature.</p></article>`;
+  if (isWknd(d)) {
+    const m = monday(d), wk = S.filter(x=>{const t=sch.map[x.id];return t>=m && t<add(m,5)});
+    if (!wk.length) return `<article class="${cls}">${head}<h3>Weekend, rest</h3><p>No sessions this week to revise. Enjoy it.</p></article>`;
+    const sat = d.getDay()===6;
+    return `<article class="${cls}">${head}<h3>Weekend revision, ${sat?"20–30 min":"optional"}</h3>
+      <p>${sat?"This week's quiz below; say each answer aloud before opening it. Then flip through the study page.":"If Saturday's revision didn't happen, do it today. Nothing new."}</p>
+      <ol class="qa">${wk.flatMap(x=>x.q).map(([q,a])=>`<li>${esc(q)}<details><summary>Answer</summary>${esc(a)}</details></li>`).join("")}</ol>
+      <div class="fallback"><b>Busy weekend? 10 minutes</b>Answer the first three questions only.</div></article>`;
+  }
+  if (sch.off.has(k)) return `<article class="${cls}">${head}<h3>Day off</h3><p>The plan has moved forward a day. Nothing to do.</p></article>`;
+  return `<article class="${cls}">${head}<h3>All four weeks done</h3><p>Month 2 starts here: RAG and embeddings. Ask Claude to add the next four weeks to this plan.</p></article>`;
+}
+
+function render(){
+  const sch = schedule(), t = sch.today, tm = add(t,1);
+  document.getElementById("pair").innerHTML = dayCard(t,"Today",sch,true) + dayCard(tm,"Tomorrow",sch,false);
+
+  /* weeks */
+  const weeks = [];
+  for (const s of S) { const m = iso(monday(sch.map[s.id])); let w = weeks.find(x=>x.k===m); if(!w) weeks.push(w={k:m,list:[]}); w.list.push(s); }
+  weeks.sort((a,b)=>a.k<b.k?-1:1);
+  document.getElementById("plan").innerHTML = weeks.map((w,i)=>{
+    const m = parse(w.k), sat = add(m,5);
+    const lv = [...new Set(w.list.map(s=>s.lv))].join(", ");
+    return `<div class="week"><h3>Week ${i+1} <span>${esc(fmt(m,{day:"numeric",month:"short"}))} – ${esc(fmt(add(m,6),{day:"numeric",month:"short"}))} · ${esc(lv)}</span></h3>`+
+      w.list.sort((a,b)=>sch.map[a.id]-sch.map[b.id]).map(s=>{
+        const d = sch.map[s.id], done = !!st.done[s.id], isT = iso(d)===iso(t);
+        return `<div class="row${done?" done":""}${isT?" istoday":""}">
+          <div class="d">${esc(fmt(d))}<small>Session ${S.indexOf(s)+1}${isT?" · today":""}</small>
+            <label class="tick"><input type="checkbox" data-toggle="${s.id}" ${done?"checked":""}> Done</label></div>
+          <div><h4>${esc(s.src)} <span class="mute small">· ${esc(s.len)}</span></h4>
+            <div class="grid4"><div><b>Concept</b>${esc(s.concept)}</div><div><b>At work</b>${esc(s.work)}</div><div><b>Small build</b>${esc(s.build)}</div><div><b>10-minute version</b>${esc(s.ten)}</div></div>
+            ${s.idea?`<p class="small" style="margin-top:8px"><b>${esc(s.idea)}</b></p>`:""}</div></div>`;
+      }).join("")+
+      `<div class="wkend">${esc(fmt(sat,{weekday:"short",day:"numeric",month:"short"}))}–${esc(fmt(add(sat,1),{weekday:"short",day:"numeric"}))}: weekend revision, 20–30 min, this week's quiz only.</div></div>`;
+  }).join("");
+
+  /* months */
+  const nDone = Object.keys(st.done).length;
+  document.getElementById("bar").innerHTML = MONTHS.map((m,i)=>`<i class="${i===0?"y":""}" style="width:${i===0?(nDone/120*100).toFixed(1):0}%"></i>`).join("");
+  document.getElementById("barlabel").textContent = nDone+" of about 120 weekday sessions done over six months.";
+  document.getElementById("monthlist").innerHTML = MONTHS.map(m=>{
+    const d = m.from<S.length ? sch.map[S[m.from].id] : sch.nth(m.from);
+    return `<div class="month"><div><h3>Month ${m.n}</h3><div class="lv">${esc(m.lv)}</div><div class="lv">from about ${esc(fmt(d,{day:"numeric",month:"short",year:"numeric"}))}</div></div>
+      <div><h3>${esc(m.t)}</h3><ul>${m.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="small" style="margin-top:8px"><b>At work:</b> ${esc(m.work)}</p></div></div>`;
+  }).join("");
+
+  /* days off */
+  const offs = [...new Set([...DAYS_OFF,...st.off])].sort();
+  document.getElementById("offlist").innerHTML = offs.map(o=>`<span class="chip">${esc(fmt(parse(o)))}${st.off.has(o)?`<button type="button" aria-label="Remove day off" data-unoff="${esc(o)}">×</button>`:""}</span>`).join("");
+}
+
+/* ---- writes ---- */
+async function toggle(id){
+  const was = st.done[id];
+  if (was) delete st.done[id]; else st.done[id] = iso(new Date());
+  render(); saveLocal();
+  if (mode==="db") { try { was ? await col.doc(id).delete() : await col.doc(id).set({kind:"done",date:st.done[id]}); } catch(e){ note("Couldn't save to your account just now; it's kept in this browser."); } }
+}
+async function setOff(date,on){
+  on ? st.off.add(date) : st.off.delete(date);
+  render(); saveLocal();
+  if (mode==="db") { try { on ? await col.doc("off-"+date).set({kind:"off",date}) : await col.doc("off-"+date).delete(); } catch(e){ note("Couldn't save to your account just now; it's kept in this browser."); } }
+}
+const note = t => { document.getElementById("status").textContent = t; };
+
+document.addEventListener("click", e=>{
+  const b = e.target.closest("button[data-toggle]"); if (b) toggle(b.dataset.toggle);
+  const u = e.target.closest("[data-unoff]"); if (u) setOff(u.dataset.unoff,false);
+});
+document.addEventListener("change", e=>{ const c = e.target.closest("input[data-toggle]"); if (c) toggle(c.dataset.toggle); });
+document.getElementById("addoff").addEventListener("click", ()=>{ const v = document.getElementById("offdate").value; if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { setOff(v,true); document.getElementById("offdate").value=""; } });
+
+addEventListener("claude:export", e=>e.detail.setRows("#plan", S.map((s,i)=>{const d=schedule().map[s.id];return {"Session":String(i+1),"Date":fmt(d),"Episode or reading":s.src,"Concept":s.concept,"At work":s.work,"Small build":s.build,"10-minute version":s.ten,"Done":st.done[s.id]?"yes":"no"}})));
+
+/* ---- start: local first, then the account store if this view has it ---- */
+loadLocal(); render();
+note("Saved in this browser only, until your account's saved progress loads.");
+(async()=>{
+  try {
+    const [d,u] = await Promise.all([window.claude?.use?.("db"), window.claude?.use?.("user")]);
+    const uid = u ? await u.id() : null;
+    if (!d || !uid) { note("Ticks are saved in this browser only (account storage isn't available in this view)."); return; }
+    db = d; col = db.collection("data/users/"+uid);
+    const timer = setTimeout(()=>note("Your saved progress can't be reached yet; showing what this browser has."),10000);
+    col.onSnapshot(snap=>{
+      if (snap.metadata.fromCache) return;
+      clearTimeout(timer); mode = "db";
+      const local = {done:{...st.done}, off:new Set(st.off)};
+      st.done = {}; st.off = new Set();
+      for (const doc of snap.docs) { const v = doc.data()||{}; if (v.kind==="done" && typeof v.date==="string") st.done[doc.id]=v.date; if (v.kind==="off" && typeof v.date==="string") st.off.add(v.date); }
+      /* first sync: carry over anything ticked in this browser before */
+      if (!snap.docs.length && (Object.keys(local.done).length || local.off.size)) {
+        st.done = local.done; st.off = local.off;
+        (async()=>{ for (const [k,v] of Object.entries(local.done)) await col.doc(k).set({kind:"done",date:v}); for (const o of local.off) await col.doc("off-"+o).set({kind:"off",date:o}); })().catch(()=>{});
+      }
+      saveLocal(); render();
+      note("Progress is saved to your Claude account, private to you, and follows you across devices.");
+    }, ()=>{ clearTimeout(timer); note("Ticks are saved in this browser only (account storage stopped responding)."); });
+  } catch(e) { note("Ticks are saved in this browser only."); }
+})();
+}
+</script>
+</body>
+</html>
