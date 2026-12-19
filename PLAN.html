@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My AI engineering plan</title>
-<meta name="claude:search" content="A personal day-by-day study plan for learning AI engineering: today's and tomorrow's session at the top, a four-week schedule of weekday sessions with done checkboxes, and a six-month outline by roadmap level. Dates are worked out from a start date and days off, so missed days shift the plan instead of piling up. A study planner, syllabus and habit tracker in one page.">
+<meta name="claude:search" content="A personal day-by-day study plan for learning AI engineering: today's and tomorrow's session at the top, a four-week schedule of weekday sessions with done checkboxes, a showed-up day counter with a row of dots that never resets, and a six-month outline by roadmap level. Dates are worked out from a start date and days off, so missed days shift the plan instead of piling up. A study planner, syllabus and habit tracker in one page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -42,6 +42,14 @@ button,input{font:inherit;font-size:16px}
 .btn:focus-visible,input:focus-visible,.tick:focus-within{outline:3px solid var(--ink);outline-offset:2px}
 .day.today .btn{background:#111;color:var(--yel);border-color:#111}
 .status{font-size:14px;margin-top:14px}
+.streak{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;margin-bottom:22px}
+.big{font-size:clamp(36px,5vw,52px);font-weight:700;line-height:1}
+.dots{display:flex;flex-wrap:wrap;gap:6px;max-width:470px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}
+.dots i.on{background:var(--ink)}
+.dots i.rest{border-color:var(--line);background:var(--line)}
+.dots i.now{outline:3px solid var(--yel);outline-offset:1px}
+.streak .btn.on{background:var(--ink);color:var(--bg)}
 .week{margin-top:34px}
 .week h3{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px}
 .week h3 span{font-weight:400;font-size:15px;color:var(--mute)}
@@ -93,6 +101,7 @@ summary{cursor:pointer;font-weight:500;min-height:32px}
 
 <section class="band top" id="today">
   <div class="wrap">
+    <div class="streak" id="streak"></div>
     <div class="pair" id="pair"><div class="day today"><p>Loading today…</p></div></div>
     <p class="status" id="status">Progress is being loaded.</p>
   </div>
@@ -121,7 +130,7 @@ summary{cursor:pointer;font-weight:500;min-height:32px}
     <h2>How the plan stays light</h2>
     <div class="rules">
       <div><h3>A session</h3><p>Quick recap quiz, then one concept: picture and analogy, the C# comparison, where it lives at work. You write the code. Quiz, every answer gone through. Notes and the study page last.</p></div>
-      <div><h3>A busy day</h3><p>Do the 10-minute version on the card. It counts: tick the session done, or leave it and it waits for the next weekday. Either way no day is fully skipped and nothing is ever late.</p></div>
+      <div><h3>A busy day</h3><p>Do the 10-minute version on the card and press "I showed up today". It counts. The session itself waits for the next weekday. Either way no day is fully skipped and nothing is ever late.</p></div>
       <div><h3>A holiday</h3><p>Add the date below (or ask Claude to add it to the plan's list). Every session from that day on moves to the next free weekday.</p>
         <div class="offs"><label for="offdate" class="small">Day off</label><input type="date" id="offdate"><button class="btn" id="addoff" type="button">Add</button></div>
         <div class="offs" id="offlist"></div>
@@ -304,11 +313,14 @@ const monday = d => add(d,-((d.getDay()+6)%7));
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 
 /* ---- state: done = {sid: "YYYY-MM-DD"}, off = Set of dates ---- */
-const st = {done:{}, off:new Set()};
+/* seen = Set of dates the "I showed up today" button was pressed */
+const st = {done:{}, off:new Set(), seen:new Set()};
 let mode = "local", db = null, col = null;
 const LK = "ai-plan-v1";
-const loadLocal = () => {try{const j=JSON.parse(localStorage.getItem(LK)||"{}");st.done=j.done||{};st.off=new Set(j.off||[])}catch(e){}};
-const saveLocal = () => {try{localStorage.setItem(LK,JSON.stringify({done:st.done,off:[...st.off]}))}catch(e){}};
+const loadLocal = () => {try{const j=JSON.parse(localStorage.getItem(LK)||"{}");st.done=j.done||{};st.off=new Set(j.off||[]);st.seen=new Set(j.seen||[])}catch(e){}};
+const saveLocal = () => {try{localStorage.setItem(LK,JSON.stringify({done:st.done,off:[...st.off],seen:[...st.seen]}))}catch(e){}};
+/* a day counts if the button was pressed or a session was ticked done that day */
+const shown = () => new Set([...st.seen,...Object.values(st.done)]);
 
 /* ---- the schedule: done sessions stay on their day; the rest flow onto free weekdays from today ---- */
 function schedule(){
@@ -358,8 +370,26 @@ function dayCard(d, label, sch, isToday){
   return `<article class="${cls}">${head}<h3>All four weeks done</h3><p>Month 2 starts here: RAG and embeddings. Ask Claude to add the next four weeks to this plan.</p></article>`;
 }
 
+function renderStreak(sch){
+  const t = sch.today, k = iso(t), sh = shown(), n = sh.size;
+  const days = Array.from({length:21},(_,i)=>add(t,i-20));
+  const dots = days.map(d=>{
+    const dk = iso(d), on = sh.has(dk), rest = isWknd(d) || sch.off.has(dk) || d < parse(START);
+    return `<i class="${on?"on":rest?"rest":""}${dk===k?" now":""}" title="${esc(fmt(d))}${on?": showed up":""}"></i>`;
+  }).join("");
+  const inLast = days.filter(d=>sh.has(iso(d))).length;
+  const viaDone = !st.seen.has(k) && sh.has(k);
+  const ctl = viaDone ? `<p class="small" style="margin:0">Today counts: you finished a session.</p>`
+    : `<button class="btn${st.seen.has(k)?" on":""}" type="button" id="seenbtn" aria-pressed="${st.seen.has(k)}">${st.seen.has(k)?"Showed up today ✓":"I showed up today"}</button>`;
+  document.getElementById("streak").innerHTML =
+    `<div><div class="big">${n}</div><div class="small">${n===1?"day":"days"} showed up</div></div>
+     <div><div class="dots" role="img" aria-label="Last 3 weeks: showed up on ${inLast} days">${dots}</div><div class="small mute" style="margin-top:6px">Last 3 weeks. Grey: weekend or day off. Any 10 minutes counts.</div></div>
+     <div>${ctl}</div>`;
+}
+
 function render(){
   const sch = schedule(), t = sch.today, tm = add(t,1);
+  renderStreak(sch);
   document.getElementById("pair").innerHTML = dayCard(t,"Today",sch,true) + dayCard(tm,"Tomorrow",sch,false);
 
   /* weeks */
@@ -409,11 +439,18 @@ async function setOff(date,on){
   render(); saveLocal();
   if (mode==="db") { try { on ? await col.doc("off-"+date).set({kind:"off",date}) : await col.doc("off-"+date).delete(); } catch(e){ note("Couldn't save to your account just now; it's kept in this browser."); } }
 }
+async function toggleSeen(){
+  const k = iso(new Date()), on = !st.seen.has(k);
+  on ? st.seen.add(k) : st.seen.delete(k);
+  render(); saveLocal();
+  if (mode==="db") { try { on ? await col.doc("seen-"+k).set({kind:"seen",date:k}) : await col.doc("seen-"+k).delete(); } catch(e){ note("Couldn't save to your account just now; it's kept in this browser."); } }
+}
 const note = t => { document.getElementById("status").textContent = t; };
 
 document.addEventListener("click", e=>{
   const b = e.target.closest("button[data-toggle]"); if (b) toggle(b.dataset.toggle);
   const u = e.target.closest("[data-unoff]"); if (u) setOff(u.dataset.unoff,false);
+  if (e.target.closest("#seenbtn")) toggleSeen();
 });
 document.addEventListener("change", e=>{ const c = e.target.closest("input[data-toggle]"); if (c) toggle(c.dataset.toggle); });
 document.getElementById("addoff").addEventListener("click", ()=>{ const v = document.getElementById("offdate").value; if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { setOff(v,true); document.getElementById("offdate").value=""; } });
@@ -433,13 +470,13 @@ note("Saved in this browser only, until your account's saved progress loads.");
     col.onSnapshot(snap=>{
       if (snap.metadata.fromCache) return;
       clearTimeout(timer); mode = "db";
-      const local = {done:{...st.done}, off:new Set(st.off)};
-      st.done = {}; st.off = new Set();
-      for (const doc of snap.docs) { const v = doc.data()||{}; if (v.kind==="done" && typeof v.date==="string") st.done[doc.id]=v.date; if (v.kind==="off" && typeof v.date==="string") st.off.add(v.date); }
-      /* first sync: carry over anything ticked in this browser before */
-      if (!snap.docs.length && (Object.keys(local.done).length || local.off.size)) {
-        st.done = local.done; st.off = local.off;
-        (async()=>{ for (const [k,v] of Object.entries(local.done)) await col.doc(k).set({kind:"done",date:v}); for (const o of local.off) await col.doc("off-"+o).set({kind:"off",date:o}); })().catch(()=>{});
+      const local = {done:{...st.done}, off:new Set(st.off), seen:new Set(st.seen)};
+      st.done = {}; st.off = new Set(); st.seen = new Set();
+      for (const doc of snap.docs) { const v = doc.data()||{}; if (typeof v.date!=="string") continue; if (v.kind==="done") st.done[doc.id]=v.date; if (v.kind==="off") st.off.add(v.date); if (v.kind==="seen") st.seen.add(v.date); }
+      /* first sync: carry over anything saved in this browser before */
+      if (!snap.docs.length && (Object.keys(local.done).length || local.off.size || local.seen.size)) {
+        st.done = local.done; st.off = local.off; st.seen = local.seen;
+        (async()=>{ for (const [k,v] of Object.entries(local.done)) await col.doc(k).set({kind:"done",date:v}); for (const o of local.off) await col.doc("off-"+o).set({kind:"off",date:o}); for (const s of local.seen) await col.doc("seen-"+s).set({kind:"seen",date:s}); })().catch(()=>{});
       }
       saveLocal(); render();
       note("Progress is saved to your Claude account, private to you, and follows you across devices.");
