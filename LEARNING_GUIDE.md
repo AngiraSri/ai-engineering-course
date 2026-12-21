@@ -73,7 +73,7 @@ Key differences, for reference:
 **Daily sessions (decided 2026-12-21).** One new Claude session per learning day, started from the user's Personal folder (the tutor then works in this repo), named
 `AI course · Ep NN · <Day DD Mon>`. No per-day folders: the episode folder is the day's home, and the state lives in
 `COURSE_PROGRESS.md`, the journal and `INTERVIEW_QA.md`, not in old chats. Each session ends with notes, assessment,
-journal, Q&A, commit and push, and the session marked done on the plan page.
+journal, Q&A, the [AI engineering map](STUDY.html) updated and republished (https://claude.ai/artifact/98DYx6ZJGT9AqywWhAxAH7), commit and push, and the session marked done on the plan page.
 
 ### Before coding
 
