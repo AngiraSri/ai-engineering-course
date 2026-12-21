@@ -20,7 +20,9 @@ Kept here rather than scattered across entries — otherwise these get written d
 - [ ] **Truthiness** — `if not x` fires for `None`, `""`, `0`, `[]`, `{}`. Fine for the API-key check; a bug waiting to happen for anything numeric. *(Ep 02)*
 - [ ] **Finishing a fix, not just spotting the bug.** Ep 02: found 5/5 bugs, then shipped a fix containing 3 new ones — including omitting the very validation just identified as missing. *(The Ep 01 "errors of omission" pattern, moved from spotting to finishing.)*
 - [ ] **Hosted vs local model trade-offs** — cost per call, data privacy, network dependency, version drift. *(Ep 01 Q4 — will matter directly at the Week 8 deployment lectures.)*
-- [ ] **Habit, not content: answer every part of a multi-part question.** Three misses in Ep 01 were completeness, not comprehension. *(Applies to code review generally — errors of omission are harder to spot than errors of commission.)*
+- [ ] **Habit, not content: answer every part of a multi-part question.** Three misses in Ep 01 were completeness, not comprehension. *(Applies to code review generally — errors of omission are harder to spot than errors of commission.)* **Ep 03: again** (temperature Q3, "what would you change" unanswered). Three episodes running. Count the question marks before answering.
+- [ ] **Write the core LLM call from memory.** Ep 03: `ask()` was copied; from memory it had a name typo, a wrong indent and a made-up model name. Redo at the start of the next session, error-free. *(Ep 03)*
+- [ ] **Python indentation is the block.** A 2-space `return` under 4-space lines is an `IndentationError`. *(Ep 03)*
 
 ---
 
@@ -73,5 +75,22 @@ Two things this entry doesn't record, both worth having:
 2. **The model returned a confidently wrong answer** and it went unremarked. Asked Kohli's age with correct context, it recalled his birthdate right, computed against its own frozen "now," and said *"34 years old as of now"* — wrong by three years, no hedge, from the same model that had volunteered its cutoff an hour earlier. That single line is the most valuable artefact of the episode and the concrete motivation for everything in Week 3.
 
 **Note on the gap:** roughly six weeks passed between starting and finishing this episode. Worth a quick re-read of `notes.md` before Episode 03, since the Ep 01→02 momentum has cooled.
+
+---
+
+### Episode 03 — System Role + Temperature
+**Date:** 2026-12-21 (plan session 1, routine day 1) · **Confidence:** 3–4 · **Assessment:** [Tier 1](Week1/episode-03-system-role-temperature/assessment.md)
+
+**Most useful thing I learned:**
+> The system prompt beats the user prompt. Not every time, but mostly. If it really matters, we have to put a check in the code.
+
+**Hardest to grasp / still shaky on:**
+> Writing the code. I'm still not sure how to connect all the dots and write it on my own. Maybe it will come as we keep writing it.
+
+**Mistakes I made:**
+> I forgot that the messages API is stateless by default and doesn't remember anything on its own. The conversation history has to be sent from the application side each time.
+
+**Tutor note on this entry:**
+The best moment was the learner's own: the test deliberately put the system rule ("no more than 3 bullets") against the user's request ("5 reasons"), and the system won 9/9 at every temperature. The tutor first misread the result from an unsaved file and was corrected. The honest moment mattered as much: the learner said unprompted that `ask()` and the loop were copied, and asked why write code at all when AI writes it at work. Answer: interviews ask for live Python with no help, and you can't judge code you couldn't write. That became the new Step 5 rule (core from memory, boilerplate free). From memory the structure was right, with three errors Python would have stopped at. Stateless was wrong in the first quiz and right three times after, so it's recorded as fixed in the session, not yet over time. The multi-part miss from Ep 01 showed up again.
 
 ---

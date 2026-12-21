@@ -15,8 +15,8 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 
 | | |
 |---|---|
-| **Episodes completed** | 2 |
-| **Current episode** | Episode 03 — awaiting lecture notes |
+| **Episodes completed** | 3 |
+| **Current episode** | Episode 04 — Tokens explained (plan session s02) |
 | **Course length** | 8 weeks, ~40–45 episodes |
 | **Started** | 2026-08-01 |
 
@@ -28,7 +28,8 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 |---|---|---|---|---|---|---|
 | 01 | Course Intro + Tech Stack Setup | ✅ | 0 | 4 † | [notes](Week1/episode-01-intro-setup/notes.md) | [assessment](Week1/episode-01-intro-setup/assessment.md) |
 | 02 | Understand Your First LLM Call | ✅* | 2 | 4 | [notes](Week1/episode-02-first-llm-call/notes.md) | [assessment](Week1/episode-02-first-llm-call/assessment.md) |
-| 03 | *(not yet provided)* | ⬜ | — | — | | |
+| 03 | System Role + Temperature | ✅* | 1 | 3–4 | [notes](Week1/episode-03-system-role-temperature/notes.md) | [assessment](Week1/episode-03-system-role-temperature/assessment.md) |
+| 04 | Tokens explained | ⬜ | — | — | | |
 
 † Self-rated 4, with a documented split: **4 mechanical / 3 conceptual**. The conceptual items are on the [revisit list](LEARNING_JOURNAL.md#revisit-list) and will be re-checked in the Week 1 review.
 
@@ -60,7 +61,7 @@ See the [rolling revisit list](LEARNING_JOURNAL.md#revisit-list) for specific to
 
 | Ep | Topic | Confidence | Revisited? |
 |---|---|---|---|
-| — | *nothing flagged yet* | | |
+| 03 | Writing the core LLM call from memory (concepts ~4, code ~3) | 3–4 | ⬜ next session start |
 
 ---
 
