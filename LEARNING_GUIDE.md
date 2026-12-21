@@ -70,7 +70,7 @@ Key differences, for reference:
 
 ## 4. The per-episode workflow
 
-**Daily sessions (decided 2026-12-21).** One new Claude session per learning day, opened in this repo's folder, named
+**Daily sessions (decided 2026-12-21).** One new Claude session per learning day, started from the user's Personal folder (the tutor then works in this repo), named
 `AI course · Ep NN · <Day DD Mon>`. No per-day folders: the episode folder is the day's home, and the state lives in
 `COURSE_PROGRESS.md`, the journal and `INTERVIEW_QA.md`, not in old chats. Each session ends with notes, assessment,
 journal, Q&A, commit and push, and the session marked done on the plan page.
