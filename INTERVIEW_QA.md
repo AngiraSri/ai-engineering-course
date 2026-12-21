@@ -1,0 +1,84 @@
+# Interview Q&A: the crux of each episode
+
+The revision sheet. For each concept, the question as an interviewer would ask it, and a short answer to say out
+loud. Added at the end of every session (since 2026-12-21). To revise: cover the answer, say it, then check.
+
+---
+
+## Episode 02 — First LLM call
+
+**Q: Does an LLM remember the earlier messages in a conversation?**
+No. The chat API is stateless. The app sends the whole history on every call, and it decides how much history to send,
+so the app owns the memory, not the model.
+
+**Q: Why does a long chat get more expensive with every message?**
+Because the full history is resent and billed as input tokens on each call, so input grows with every turn. Trimming or
+summarising old history is the app's job.
+
+**Q: What are the parts of a basic LLM API call?**
+An API key (auth), a client, a model name and a list of messages. Everything else in AI engineering is built around
+that one call.
+
+**Q: What is a token, and which side costs more?**
+About 4 characters, part of a word. Input and output are both billed, and output costs several times more per token,
+so limiting how much the model writes is the main cost lever.
+
+**Q: What is a knowledge cutoff, and why is it dangerous?**
+The date the model's training data stops. The danger is that it doesn't know it's out of date and answers confidently
+anyway (it gave a wrong age with no hedge). Fresh or private data has to be given to it: that's what RAG is for.
+
+**Q: Is every LLM API stateless?**
+Chat Completions is. OpenAI's Responses API can keep state on the server (`previous_response_id`). Trade-off: app-owned
+memory gives control and portability; provider-owned memory is less code but more lock-in.
+
+---
+
+## Episode 03 — System role + temperature
+
+**Q: What are the message roles in a chat API, and who writes each?**
+System: the developer's standing rules for the whole conversation. User: the person's input. Assistant: the model's
+earlier replies, sent back by the app as history.
+
+**Q: Why does the API take a list of messages and not one string?**
+The model is stateless, so the app sends the history each call, and the list carries the roles: which part is the
+rule, which is the user, which was the model's own earlier answer.
+
+**Q: If the system prompt and the user disagree, who wins?**
+Usually the system prompt: the model weighs it above the user turn. In my test, system said "max 3 bullets", user
+asked for 5, and the system won 9 of 9 runs. But it's not a security boundary (prompt injection), so anything that
+really matters is also checked in code.
+
+**Q: The app forgets to send the system message on the second call. What happens?**
+The rule is gone for that call. The model only knows what's in the current request.
+
+**Q: How do OpenAI and Claude differ in where the system prompt goes?**
+OpenAI: a message with `role: "system"` inside the messages list. Claude: a separate top-level `system=` parameter;
+`messages` holds only `user` and `assistant`.
+
+**Q: Why does a system role matter in a real product, beyond toy examples?**
+It lets one model play different jobs. You can run several agents with different system prompts (architect,
+developer, tester), and each answers from its own role. Without it every agent is the same generic assistant.
+
+**Q: Is an LLM a source of truth?**
+No, it's a prediction machine: it predicts the most likely next words from training, unlike a search engine that
+looks facts up. That's why it can be confidently wrong, and why facts have to be given to it (RAG) or checked.
+
+**Q: What does temperature do?**
+It controls how the next word is picked: low means nearly always the most likely word, so answers repeat; high
+flattens the odds, so answers vary more (and near 2 turn into nonsense). OpenAI's range is 0–2.
+
+**Q: Does temperature 0 make the answer correct or fully deterministic?**
+Neither. It makes it consistent, not true: a wrong answer comes out wrong every time. And OpenAI isn't perfectly
+identical even at 0.
+
+**Q: If you don't pass a temperature, what do you get?**
+The provider's default, which for OpenAI is 1, not 0. If you want low randomness, set it explicitly. (The Ep 03
+lecture gets this wrong.)
+
+**Q: What temperature would you use for a summary, and for brainstorming?**
+Summary, extraction or a medical/legal assistant: 0 to 0.2, for consistency. Brainstorming or subject lines: about 0.8 to 1.0, for variety.
+Higher temperature changes the wording much more than the ideas.
+
+**Q: Your code sets `temperature=0` and you move it to a newer reasoning model. What happens?**
+It may fail: Claude 5.5 returns a 400 for any non-default temperature, top_p or top_k. Remove the parameter, and get
+consistency from tighter instructions and a fixed output format instead.

@@ -75,7 +75,7 @@ Key differences, for reference:
 **Step 1 — Orient.** Read `COURSE_PROGRESS.md` to confirm where we are. Read the new lecture's `.md` end to end before commenting on it.
 
 **Step 2 — Scaffold.** Create `WeekN/episode-NN-short-title/`:
-- `source-notes.md` — the learner's raw lecture notes, preserved **unmodified**
+- `source-notes.md` — from Ep 03: the tutor's English notes from the full lecture transcript (timestamps + currency check), fetched by the tutor; the learner gives a 3-line recall from memory instead of typed notes. *(Ep 01–02: the learner's raw notes, unmodified.)*
 - `notes.md` — from `templates/episode-notes-template.md`
 - `assessment.md` — from `templates/episode-assessment-template.md`
 - `code/` — only if the episode involves code
@@ -92,7 +92,7 @@ When the lecture's approach is outdated but still supported, the default is **fo
 
 ### Learning and building
 
-**Step 4 — Teach one concept at a time.** Explain → picture + analogy → minimal example → C# comparison → **where it is in my work** → learner implements → review → improve. Only then move on.
+**Step 4 — Teach one concept at a time.** Explain → picture + business/everyday analogy → minimal example → **where it is in my work** → **interview Q&A** (the question as asked, a 1–3 line answer to say out loud) → learner implements → review → improve. Only then move on. *(Changed 2026-12-21: C# comparison dropped by default, interview Q&A added; the Q&As collect in [INTERVIEW_QA.md](INTERVIEW_QA.md).)*
 
 **Step 5 — Learner writes the code.** The tutor sets up the file and explains what each part must do. *(Changed 2026-12-21, Ep 03: the learner copied the code, then could not write it from memory.)*
 - **Boilerplate** (loops, printing, setup): anyone may write it, tutor or copied.

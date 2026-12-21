@@ -4,7 +4,7 @@
 |---|---|
 | **Week** | 1 |
 | **Date completed** | 2026-12-21 (plan session s01) |
-| **Source notes** | none: handwritten notes; transcript not saved (no episode link yet) |
+| **Source notes** | [source-notes.md](source-notes.md): Claude's notes from the full lecture transcript ([video](https://www.youtube.com/watch?v=aF0IK2sIQyY)) |
 | **Code** | [code/](code/) |
 | **Confidence** | 3–4/5 (own rating) |
 

@@ -8,9 +8,27 @@ External links, consoles, and documentation used in this course.
 
 | Resource | Link |
 |---|---|
-| Free AI Engineer Course (8 weeks) — Pratyush Narain | YouTube playlist |
+| Free AI Engineer Course (8 weeks) — Pratyush Narain | [YouTube playlist](https://www.youtube.com/playlist?list=PLW4OpyGE0RdY) |
 
-Raw per-episode lecture notes are preserved in each episode folder as `source-notes.md`.
+**Episode links** (checked 2026-12-21; lectures are in Hindi, auto captions available):
+
+| Ep | Title | Link |
+|---|---|---|
+| 01 | Intro + Setup | https://www.youtube.com/watch?v=ruxb9RjAv4E |
+| 02 | Understand Your First LLM Call | https://www.youtube.com/watch?v=Vl2WcqdizZ0 |
+| 03 | System Role + Temperature | https://www.youtube.com/watch?v=aF0IK2sIQyY |
+| 04 | Tokens Explained | https://www.youtube.com/watch?v=e7oU6ZCvRrw |
+| 05 | Pydantic + JSON | https://www.youtube.com/watch?v=j7Re_09T-co |
+| 06 | Our First AI Mini Project | https://www.youtube.com/watch?v=9Ojj6tTYI9c |
+| 07 | Prompt Engineering in 30 mins | https://www.youtube.com/watch?v=hveoP-ioP9I |
+| 08 | ReAct: Intro to AI Agents | https://www.youtube.com/watch?v=solZdnrrtG4 |
+| 09 | Prompt Chaining | https://www.youtube.com/watch?v=-aOdRksvZSo |
+| 10 | Streaming (Like ChatGPT) | https://www.youtube.com/watch?v=U9za_updCsw |
+| 11 | You Have All The Tools Now: Challenge | https://www.youtube.com/watch?v=8eACtzJnAoU |
+
+Per-episode `source-notes.md`: Ep 01–02 are the learner's own notes. From Ep 03, Claude reads the full transcript
+itself (Claude in Chrome) and writes English notes with timestamps and a currency check; the learner gives a 3-line
+recall from memory instead of typing notes.
 
 ---
 

@@ -22,9 +22,9 @@
 
 **What it is:** <plain-language explanation>
 
-**C#/.NET analogy:** <the closest equivalent — or explicitly "no clean analogy" and why>
+**Picture / analogy:** <one small ASCII flow or table, and a business or everyday analogy>
 
-**Picture / analogy:** <one small ASCII flow or table, and a plain-life analogy>
+**Interview Q&A:** <the question as an interviewer asks it> → <1–3 line answer to say out loud> (also in INTERVIEW_QA.md)
 
 **Why it matters:** <where this shows up in real AI engineering work>
 
