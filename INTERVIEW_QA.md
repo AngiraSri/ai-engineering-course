@@ -1,11 +1,41 @@
-# Interview Q&A: the crux of each episode
+# Revision sheet: the crux of each episode
 
-The revision sheet. For each concept, the question as an interviewer would ask it, and a short answer to say out
-loud. Added at the end of every session (since 2026-12-21). To revise: cover the answer, say it, then check.
+**The one file to revise from.** Each episode has two parts:
+- **Remember:** 2–4 one-liners, the bare minimum that should stick. Read these for a 2-minute refresh.
+- **Interview Q&A:** the question as an interviewer asks it, and a short answer to say out loud. To revise: cover the
+  answer, say it, then check.
+
+Added at the end of every session (since 2026-12-21). Detail lives in each episode's `notes.md`; you shouldn't need it
+to revise.
+
+---
+
+## Episode 01 — Intro + setup
+
+**Remember**
+- AI engineering = building around a hosted model through its API (calls, retrieval, evaluation), not training or
+  hosting models yourself.
+- One project = one virtual environment (`.venv`); `uv` creates and uses it for you. Run `uv` from the project folder.
+- API keys live in `.env`, which is git-ignored before the first commit. A pushed key has to be rotated; deleting it
+  later doesn't remove it from history.
+- Importing a Python file runs its top-level code; `if __name__ == "__main__":` keeps code from running on import.
+
+**Q: Why use a hosted LLM API instead of running a model locally?**
+No GPU or big RAM needed, just a key and internet. Trade-off: you pay per call, send data to a provider and depend
+on the network; local models give privacy and control but need hardware and upkeep.
+
+**Q: You accidentally pushed an API key to GitHub. What do you do?**
+Rotate (revoke and replace) the key at once. Deleting it in a new commit isn't enough, because it stays in the history.
 
 ---
 
 ## Episode 02 — First LLM call
+
+**Remember**
+- An LLM call = API key + client + model name + list of messages. Everything else is built around it.
+- **The API is stateless: the app sends the conversation history every call, and decides how much to send.**
+- You pay per token, input and output; output costs more. Long chats cost more because the history is resent.
+- Models have a knowledge cutoff and don't know it: they can be confidently wrong.
 
 **Q: Does an LLM remember the earlier messages in a conversation?**
 No. The chat API is stateless. The app sends the whole history on every call, and it decides how much history to send,
@@ -34,6 +64,14 @@ memory gives control and portability; provider-owned memory is less code but mor
 ---
 
 ## Episode 03 — System role + temperature
+
+**Remember**
+- Roles: **system** = the developer's standing rules, **user** = the person, **assistant** = the model's earlier replies
+  (resent by the app).
+- The system prompt usually beats the user (my test: 9 of 9), but it's not a lock: check what really matters in code.
+- **Temperature = how varied the answers are, not how true.** Low for summaries and facts, higher for ideas. Default
+  is 1, not 0.
+- OpenAI: system is a message role. Claude: a separate `system=` parameter, and Claude 5.5 rejects custom temperature.
 
 **Q: What are the message roles in a chat API, and who writes each?**
 System: the developer's standing rules for the whole conversation. User: the person's input. Assistant: the model's

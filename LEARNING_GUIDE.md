@@ -97,7 +97,7 @@ When the lecture's approach is outdated but still supported, the default is **fo
 
 ### Learning and building
 
-**Step 4 — Teach one concept at a time.** Explain → picture + business/everyday analogy → minimal example → **where it is in my work** → **interview Q&A** (the question as asked, a 1–3 line answer to say out loud) → learner implements → review → improve. Only then move on. *(Changed 2026-12-21: C# comparison dropped by default, interview Q&A added; the Q&As collect in [INTERVIEW_QA.md](INTERVIEW_QA.md).)*
+**Step 4 — Teach one concept at a time.** Explain → picture + business/everyday analogy → minimal example → **where it is in my work** → **interview Q&A** (the question as asked, a 1–3 line answer to say out loud) → learner implements → review → improve. Only then move on. *(Changed 2026-12-21: C# comparison dropped by default, interview Q&A added; the Q&As collect in [INTERVIEW_QA.md](INTERVIEW_QA.md), each episode opening with 2–4 "Remember" one-liners: the revision sheet.)*
 
 **Step 5 — Learner writes the code.** The tutor sets up the file and explains what each part must do. *(Changed 2026-12-21, Ep 03: the learner copied the code, then could not write it from memory.)*
 - **Boilerplate** (loops, printing, setup): anyone may write it, tutor or copied.
