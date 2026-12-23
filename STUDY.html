@@ -54,9 +54,9 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
 <section class="band"><div class="wrap">
   <span class="tab">AI engineering course · map</span>
   <h1>Every AI app is one call, resent with its history</h1>
-  <p class="lede">What Episodes 01–03 built, as one picture. <b>The app builds a list of messages and sends all of it, every call. The model remembers nothing.</b> Each episode adds one piece. Grey dashed pieces are next.</p>
+  <p class="lede">What Episodes 01–04 built, as one picture. <b>The app builds a list of messages and sends all of it, every call. The model remembers nothing.</b> Each episode adds one piece. Grey dashed pieces are next.</p>
   <figure>
-    <svg viewBox="0 0 900 360" role="img" aria-label="An app builds a request (model, messages with system, user and assistant roles, temperature), sends the whole list to a stateless model, gets a reply, appends it to its own history and resends everything on the next call.">
+    <svg viewBox="0 0 900 360" role="img" aria-label="An app builds a request (model, messages with system, user and assistant roles, temperature), sends the whole list to a stateless model, gets a reply with a finish reason and token usage, appends it to its own history and resends everything on the next call.">
       <defs>
         <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
         <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker>
@@ -81,8 +81,8 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
         <text x="78" y="259">user · new question</text>
         <rect x="52" y="284" width="140" height="28" fill="none" stroke="currentColor"/>
         <text x="62" y="303">temperature · Ep 03</text>
-        <rect x="200" y="284" width="150" height="28" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".55"/>
-        <text x="210" y="303" opacity=".55">max_tokens · Ep 04</text>
+        <rect x="200" y="284" width="150" height="28" fill="none" stroke="currentColor"/>
+        <text x="210" y="303">max_tokens · Ep 04</text>
         <!-- history -->
         <rect x="390" y="104" width="170" height="92" fill="var(--bg)" stroke="var(--red)" stroke-width="2"/>
         <text x="402" y="126" font-weight="600">Conversation history</text>
@@ -92,9 +92,10 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
         <!-- response -->
         <rect x="390" y="230" width="170" height="98" fill="var(--bg)" stroke="var(--rule)"/>
         <text x="402" y="252" font-weight="600">The response</text>
-        <text x="402" y="274" font-size="12">choices[0].message</text>
-        <text x="402" y="290" font-size="12">.content · Ep 02</text>
-        <text x="402" y="314" font-size="12" opacity=".55">usage: tokens · Ep 04</text>
+        <text x="402" y="270" font-size="12">choices[0]</text>
+        <text x="412" y="286" font-size="12">.message.content</text>
+        <text x="412" y="302" font-size="12">.finish_reason · Ep 04</text>
+        <text x="402" y="320" font-size="12">usage: tokens · Ep 04</text>
         <!-- model -->
         <rect x="660" y="40" width="224" height="130" fill="var(--panel)" stroke="currentColor" stroke-width="2"/>
         <text x="676" y="66" font-weight="600" font-size="15">The model (LLM)</text>
@@ -102,6 +103,9 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
         <text x="676" y="112">not a source of truth</text>
         <text x="676" y="138" fill="var(--red)" font-weight="600">remembers nothing</text>
         <text x="676" y="158" fill="var(--mute)">Ep 02–03</text>
+        <rect x="704" y="196" width="180" height="46" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".55"/>
+        <text x="716" y="215" font-size="12" opacity=".55">reply as checked JSON</text>
+        <text x="716" y="232" font-size="12" opacity=".55">Ep 05, next</text>
         <!-- arrows -->
         <line x1="366" y1="72" x2="654" y2="72" stroke="currentColor" stroke-width="1.5" marker-end="url(#a)"/>
         <text x="510" y="64" text-anchor="middle">sends the whole list, every call</text>
@@ -117,7 +121,7 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
         <text x="660" y="322" font-size="12" fill="var(--mute)">custom temperature.</text>
       </g>
     </svg>
-    <figcaption>The red loop is the whole of Ep 02: each reply is appended to the app's history and the full list goes back next call. System (Ep 03) goes first and sets the rules; temperature sets how varied the answer is, not how true.</figcaption>
+    <figcaption>The red loop is the whole of Ep 02: each reply is appended to the app's history and the full list goes back next call. System (Ep 03) goes first and sets the rules; temperature sets how varied the answer is, not how true. max_tokens (Ep 04) caps only the reply; finish_reason says if it was cut off, and usage is the bill.</figcaption>
   </figure>
 </div></section>
 
@@ -128,7 +132,7 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>The code, one piece per episode</h2>
-  <p class="lede" style="margin-bottom:12px">The core you write from memory. Comments say which episode added the line. Dimmed lines are next.</p>
+  <p class="lede" style="margin-bottom:12px">The core you write from memory. Comments say which episode added the line.</p>
 <pre><span class="n">messages</span> = [                                        <span class="c"># Ep 02: the conversation, resent every call</span>
     {<span class="n">"role"</span>: <span class="r">"system"</span>, <span class="n">"content"</span>: SYSTEM},          <span class="c"># Ep 03: standing rules, always first</span>
     {<span class="n">"role"</span>: <span class="r">"user"</span>, <span class="n">"content"</span>: question},        <span class="c"># Ep 02</span>
@@ -138,12 +142,13 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
     model=<span class="r">"gpt-4o-mini"</span>,                             <span class="c"># Ep 02: which model</span>
     messages=messages,                               <span class="c"># Ep 02: the whole list</span>
     temperature=0.7,                                 <span class="c"># Ep 03: variety, not truth (default is 1)</span>
-<span class="soon">    max_tokens=200,                                  # Ep 04: cap the answer length (next)</span>
+    max_tokens=500,                                  <span class="c"># Ep 04: caps the output only</span>
 )
 
 <span class="n">answer</span> = response.choices[0].message.content      <span class="c"># Ep 02: list of answers, take the first</span>
 messages.append({<span class="n">"role"</span>: <span class="r">"assistant"</span>, <span class="n">"content"</span>: answer})  <span class="c"># Ep 02: YOU keep the history</span>
-<span class="soon">print(response.usage)                               # Ep 04: input / output tokens = the bill (next)</span></pre>
+<span class="n">reason</span> = response.choices[0].finish_reason        <span class="c"># Ep 04: "stop" = finished, "length" = cut off</span>
+<span class="n">usage</span> = response.usage                              <span class="c"># Ep 04: prompt / completion / total tokens = the bill</span></pre>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -160,7 +165,8 @@ const EPS=[
  {n:"Ep 01",t:"Intro + setup",lines:["AI engineering = building around a hosted model's API, not training models.","One project, one .venv; run uv from the project folder.","Keys live in a git-ignored .env. A pushed key must be rotated.","Importing a Python file runs it; the __main__ guard stops that."]},
  {n:"Ep 02",t:"First LLM call",lines:["A call = key + client + model + list of messages.","<span class='big'>Stateless: the app resends the history every call, and decides how much.</span>","You pay per token, both ways; long chats cost more.","Knowledge cutoff: confidently wrong, without knowing it."]},
  {n:"Ep 03",t:"System role + temperature",lines:["system = developer's rules; user = the person; assistant = its earlier replies.","System usually beats user (9 of 9 in my test), but check in code what matters.","<span class='big'>Temperature = variety, not truth.</span> Default is 1, not 0.","Claude: system= is a separate parameter; 5.5 rejects custom temperature."]},
- {n:"Ep 04",t:"Tokens explained",next:true,lines:["Next session (Tue 22 Dec)."]}
+ {n:"Ep 04",t:"Tokens explained",lines:["A token = a common chunk of text mapped to a number; the tokenizer converts both ways.","<span class='big'>Input = system + history + question + chat wrapper.</span> My 7-token question was billed as 24.","max_tokens caps the output only; you pay for what is produced.","finish_reason: stop = finished, length = cut off. Check it before saving a reply.","Where I went wrong: prompt and PROMPT are two different names; open the bigger box first (message, then content)."]},
+ {n:"Ep 05",t:"Pydantic + JSON",next:true,lines:["First a short reading on choosing a model, then Ep 05."]}
 ];
 document.getElementById("eps").innerHTML=EPS.map(e=>`<div class="ep${e.next?" next":""}"><h3>${esc(e.n)}<small>${esc(e.t)}</small></h3><ul>${e.lines.map(l=>`<li>${l}</li>`).join("")}</ul></div>`).join("");
 
@@ -179,7 +185,14 @@ const QA=[
  ["Ep 03","What does temperature do?","Controls how the next word is picked: low = nearly always the most likely, so answers repeat; high = flatter odds, more variety, near 2 nonsense. OpenAI range 0–2."],
  ["Ep 03","Does temperature 0 make answers correct?","No: consistent, not true. A wrong answer is wrong every time, and it isn't perfectly identical even at 0."],
  ["Ep 03","No temperature passed: what do you get?","The provider default, 1 for OpenAI, not 0. Set it explicitly if you want low randomness."],
- ["Ep 03","temperature=0 on Claude 5.5?","400 error: newer reasoning models reject custom temperature. Remove it; get consistency from instructions and a fixed output format."]
+ ["Ep 03","temperature=0 on Claude 5.5?","400 error: newer reasoning models reject custom temperature. Remove it; get consistency from instructions and a fixed output format."],
+ ["Ep 04","Why tokens and not words or letters?","Letters make the input far too long; a word list never ends (names, typos, brands). Tokens: common words stay whole, rare ones split into known pieces."],
+ ["Ep 04","Your prompt is 7 tokens, the API reports 24. Why?","It counts everything sent: system message, history and the chat format's markers. Trust response.usage for the real cost."],
+ ["Ep 04","What does max_tokens limit? Does it make answers shorter?","Only the output, and it cuts rather than shortens. Ask for a short answer in the prompt; keep the cap as a safety net."],
+ ["Ep 04","How do you know a reply was cut off?","finish_reason is length (stop = finished). In Claude: stop_reason is max_tokens (end_turn = finished)."],
+ ["Ep 04","A 1,000-token system message, 200 calls: cost?","200,000 input tokens before any question, because the stateless API gets the system message every time."],
+ ["Ep 04","Cap 500, the model wrote 201. What are you billed?","201 output tokens plus the input. The cap is a limit, not a charge."],
+ ["Ep 04","Do you know every provider's response fields by heart?","No. I know what to look for (text, why it stopped, tokens in and out) and check the names in the docs."]
 ];
 const qa=document.getElementById("qa");
 qa.innerHTML=QA.map(([e,q,a])=>`<details><summary>${esc(q)} <span class="ep-tag">${esc(e)}</span></summary><p>${esc(a)}</p></details>`).join("");

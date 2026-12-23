@@ -50,7 +50,7 @@ An API key (auth), a client, a model name and a list of messages. Everything els
 that one call.
 
 **Q: What is a token, and which side costs more?**
-About 4 characters, part of a word. Input and output are both billed, and output costs several times more per token,
+A common chunk of text mapped to a number, often part of a word (roughly 4 characters of English). Input and output are both billed, and output costs several times more per token,
 so limiting how much the model writes is the main cost lever.
 
 **Q: What is a knowledge cutoff, and why is it dangerous?**
@@ -120,3 +120,38 @@ Higher temperature changes the wording much more than the ideas.
 **Q: Your code sets `temperature=0` and you move it to a newer reasoning model. What happens?**
 It may fail: Claude 5.5 returns a 400 for any non-default temperature, top_p or top_k. Remove the parameter, and get
 consistency from tighter instructions and a fixed output format instead.
+
+---
+
+## Episode 04 — Tokens
+
+**Remember**
+- A token is a common chunk of text mapped to a number. The tokenizer converts both ways; the model only sees numbers.
+- **Input = system message + history + question + a small chat wrapper**, so `prompt_tokens` is more than my text (24, not 7).
+- `max_tokens` caps the **output only**, and you pay for what is produced, not for the cap.
+- `finish_reason`: **`stop` = finished, `length` = cut off.** Check it before you save or cache a reply.
+
+**Q: Why tokens and not words or letters?**
+Letters make the input far too long; a word list never ends (names, typos, brands). Tokens are the middle way: common
+words stay whole, rare ones split into known pieces.
+
+**Q: My prompt is 7 tokens but the API reports 24. Why?**
+It counts everything sent: the system message, any history and the chat format's markers, not only my text. I trust
+`response.usage` for the real cost.
+
+**Q: What does `max_tokens` limit, and does it make the answer shorter?**
+Only the output. It cuts the answer off; it doesn't tell the model to be brief. For a short answer, ask for one in the
+prompt and keep the cap as a safety net.
+
+**Q: How do you know a reply was cut off?**
+Check `finish_reason`: `length` means it hit the cap, `stop` means it finished. In Claude it is `stop_reason`:
+`max_tokens` or `end_turn`.
+
+**Q: A 1,000-token system message and 200 calls: what does it cost?**
+200,000 input tokens before any question is counted, because the API is stateless and the system message goes every time.
+
+**Q: Cap 500, the model wrote 201 tokens. What are you billed?**
+201 output tokens plus the input. The cap is a limit, not a charge.
+
+**Q: Do you know the response fields of every provider by heart?**
+No. I know what to look for (text, why it stopped, tokens in and out) and check the names in the docs.

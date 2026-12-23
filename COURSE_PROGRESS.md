@@ -15,8 +15,8 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 
 | | |
 |---|---|
-| **Episodes completed** | 3 |
-| **Current episode** | Episode 04 — Tokens explained: concepts done, code next (see "RESUME HERE" in its assessment) |
+| **Episodes completed** | 4 |
+| **Current episode** | Next: reading on choosing a model (plan session 3), then Episode 05 — Pydantic + JSON |
 | **Course length** | 8 weeks, ~40–45 episodes |
 | **Started** | 2026-08-01 |
 
@@ -29,7 +29,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 | 01 | Course Intro + Tech Stack Setup | ✅ | 0 | 4 † | [notes](Week1/episode-01-intro-setup/notes.md) | [assessment](Week1/episode-01-intro-setup/assessment.md) |
 | 02 | Understand Your First LLM Call | ✅* | 2 | 4 | [notes](Week1/episode-02-first-llm-call/notes.md) | [assessment](Week1/episode-02-first-llm-call/assessment.md) |
 | 03 | System Role + Temperature | ✅* | 1 | 3–4 | [notes](Week1/episode-03-system-role-temperature/notes.md) | [assessment](Week1/episode-03-system-role-temperature/assessment.md) |
-| 04 | Tokens explained | 🔄 | 1 | — | | [assessment, resume point](Week1/episode-04-tokens/assessment.md) |
+| 04 | Tokens explained | ✅* | 1 | 3–3.5 | [notes](Week1/episode-04-tokens/notes.md) | [assessment](Week1/episode-04-tokens/assessment.md) |
 
 † Self-rated 4, with a documented split: **4 mechanical / 3 conceptual**. The conceptual items are on the [revisit list](LEARNING_JOURNAL.md#revisit-list) and will be re-checked in the Week 1 review.
 
@@ -61,7 +61,8 @@ See the [rolling revisit list](LEARNING_JOURNAL.md#revisit-list) for specific to
 
 | Ep | Topic | Confidence | Revisited? |
 |---|---|---|---|
-| 03 | Writing the core LLM call from memory (concepts ~4, code ~3) | 3–4 | ⬜ next session start |
+| 03 | Writing the core LLM call from memory (concepts ~4, code ~3) | 3–4 | 🔄 Ep 04: structure right, fields needed hints |
+| 04 | Core call plus text, finish reason and usage from a blank page | 3–3.5 | ⬜ next session start |
 
 ---
 

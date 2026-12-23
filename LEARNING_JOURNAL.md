@@ -21,7 +21,8 @@ Kept here rather than scattered across entries — otherwise these get written d
 - [ ] **Finishing a fix, not just spotting the bug.** Ep 02: found 5/5 bugs, then shipped a fix containing 3 new ones — including omitting the very validation just identified as missing. *(The Ep 01 "errors of omission" pattern, moved from spotting to finishing.)*
 - [ ] **Hosted vs local model trade-offs** — cost per call, data privacy, network dependency, version drift. *(Ep 01 Q4 — will matter directly at the Week 8 deployment lectures.)*
 - [ ] **Habit, not content: answer every part of a multi-part question.** Three misses in Ep 01 were completeness, not comprehension. *(Applies to code review generally — errors of omission are harder to spot than errors of commission.)* **Ep 03: again** (temperature Q3, "what would you change" unanswered). Three episodes running. Count the question marks before answering.
-- [ ] **Write the core LLM call from memory.** Ep 03: `ask()` was copied; from memory it had a name typo, a wrong indent and a made-up model name. Redo at the start of the next session, error-free. *(Ep 03)*
+- [ ] **Write the core LLM call from memory.** Ep 03: `ask()` was copied; from memory it had a name typo, a wrong indent and a made-up model name. Redo at the start of the next session, error-free. *(Ep 03)* **Ep 04:** structure right, first try; still needed hints for the fields. Blank page next session.
+- [ ] **Which object holds what** in the response (`message.content`, `finish_reason`, `usage`). Practise by writing it, not by memorising. *(Ep 04)*
 - [ ] **Python indentation is the block.** A 2-space `return` under 4-space lines is an `IndentationError`. *(Ep 03)*
 
 ---
@@ -92,5 +93,22 @@ Two things this entry doesn't record, both worth having:
 
 **Tutor note on this entry:**
 The best moment was the learner's own: the test deliberately put the system rule ("no more than 3 bullets") against the user's request ("5 reasons"), and the system won 9/9 at every temperature. The tutor first misread the result from an unsaved file and was corrected. The honest moment mattered as much: the learner said unprompted that `ask()` and the loop were copied, and asked why write code at all when AI writes it at work. Answer: interviews ask for live Python with no help, and you can't judge code you couldn't write. That became the new Step 5 rule (core from memory, boilerplate free). From memory the structure was right, with three errors Python would have stopped at. Stateless was wrong in the first quiz and right three times after, so it's recorded as fixed in the session, not yet over time. The multi-part miss from Ep 01 showed up again.
+
+---
+
+### Episode 04 — Tokens explained
+**Date:** 2026-12-22 and 2026-12-23 (plan session 2) · **Confidence:** 3–3.5 · **Assessment:** [Tier 1](Week1/episode-04-tokens/assessment.md)
+
+**Most useful thing I learned:**
+> The segregation between input and output tokens, and what exactly a token is: a number mapped to a chunk of text. Input is a combination of your system message, your user input, your chat history and a small chat wrapper.
+
+**Hardest to grasp / still shaky on:**
+> Remembering which object is present under which. Why do I have to remember this? For the Anthropic API the object would be different.
+
+**Mistakes I made:**
+> If you give me a plain thing, writing the code would be difficult for me. But at least I'm clear with the other things.
+
+**Tutor note on this entry:**
+All six TODOs were the learner's own work, a real step up from Ep 03, where `ask()` was copied. Finding the right field took several tries. The wrong guess (7 tokens, really 24) taught the most: everything sent is counted. The question about memorising is a good one: remember the ideas, look up the names, and only the core call has to come from memory. The learner also asked for live watching during coding tasks, which worked.
 
 ---
