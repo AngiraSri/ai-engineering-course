@@ -35,6 +35,10 @@ asked for it, fair point).
 
 ## 4. Reflection
 
-_(to be filled in from the learner's own words)_
+Learner's words, shortened.
 
-**Confidence (1–5):** _(pending)_
+**Most useful:** Similar to how the input token is a combination of system prompt, input message, chat history and some metadata, the output token is a combination of the output, the hidden reasoning tokens if the model has reasoning, and some metadata. Second, how we choose the model: three parameters, quality, cost and speed. Start with the lower model, focus on the quality, keep improving the prompt, so that you have the balance of all three.
+
+**Hardest / shaky:** Writing the code. I don't remember where exactly the things are, under which object it is present.
+
+**Confidence (1–5):** 3.5

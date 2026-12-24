@@ -113,3 +113,18 @@ The best moment was the learner's own: the test deliberately put the system rule
 All six TODOs were the learner's own work, a real step up from Ep 03, where `ask()` was copied. Finding the right field took several tries. The wrong guess (7 tokens, really 24) taught the most: everything sent is counted. The question about memorising is a good one: remember the ideas, look up the names, and only the core call has to come from memory. The learner also asked for live watching during coding tasks, which worked.
 
 ---
+
+---
+
+### Plan session 3 — Choosing a model
+**Date:** 2026-12-24 · **Confidence:** 3.5 · **Assessment:** [Tier 1](Week1/session-03-choosing-a-model/assessment.md)
+
+**Most useful thing I learned:**
+> Similar to how the input token is a combination of system prompt, input message, chat history and some metadata, the output token is a combination of the output, the hidden reasoning tokens if the model has reasoning, and some metadata. Second, how we choose the model: three parameters, quality, cost and speed. Start with the lower model, focus on the quality, keep improving the prompt, so that you have the balance of all three.
+
+**Hardest to grasp / still shaky on:**
+> Writing the code. I don't remember where exactly the things are, under which object it is present.
+
+**Tutor note on this entry:**
+3.5 is fair: concepts about 4, writing the code about 3. The shaky point is real but moving: hints needed for the field
+names in the warm-up, none in `compare_models.py` later the same day. The input/output token comparison is the learner's own.

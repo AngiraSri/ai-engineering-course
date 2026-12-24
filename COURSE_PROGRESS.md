@@ -30,7 +30,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 | 02 | Understand Your First LLM Call | ✅* | 2 | 4 | [notes](Week1/episode-02-first-llm-call/notes.md) | [assessment](Week1/episode-02-first-llm-call/assessment.md) |
 | 03 | System Role + Temperature | ✅* | 1 | 3–4 | [notes](Week1/episode-03-system-role-temperature/notes.md) | [assessment](Week1/episode-03-system-role-temperature/assessment.md) |
 | 04 | Tokens explained | ✅* | 1 | 3–3.5 | [notes](Week1/episode-04-tokens/notes.md) | [assessment](Week1/episode-04-tokens/assessment.md) |
-| — | Reading: choosing a model (plan session 3) | ✅ | 1 | pending | [notes](Week1/session-03-choosing-a-model/notes.md) | [assessment](Week1/session-03-choosing-a-model/assessment.md) |
+| — | Reading: choosing a model (plan session 3) | ✅ | 1 | 3.5 | [notes](Week1/session-03-choosing-a-model/notes.md) | [assessment](Week1/session-03-choosing-a-model/assessment.md) |
 
 † Self-rated 4, with a documented split: **4 mechanical / 3 conceptual**. The conceptual items are on the [revisit list](LEARNING_JOURNAL.md#revisit-list) and will be re-checked in the Week 1 review.
 
