@@ -184,3 +184,30 @@ Short, fixed-format, high-volume work like classification or relevance checks, w
 **Q: Your model is being retired. What do you do?**
 Change the name in one place, then run the same test examples on the new model. Check the parameters too: `gpt-6-luna`
 rejects `max_tokens` and `temperature=0`, which the old model accepted.
+
+---
+
+## Episode 05 — Pydantic + JSON
+
+**Remember**
+- Code reads the reply, not a person, so ask for JSON with named fields, not text.
+- **Pydantic is the guard: it checks fields, types and allowed values. It checks the shape, not the truth.**
+- `json_object` = valid JSON, schema only requested. `.parse()` = the API enforces my schema.
+- A reply that fails: retry once or twice, then log it and leave it out. Never save bad data.
+
+**Q: How do you get reliable data out of an LLM?**
+Define the shape as a Pydantic class and let the API enforce it with structured output. Say in the prompt what each field
+means. Validate the reply, retry if it fails, then log it and leave it out. Check the content separately on real examples.
+
+**Q: What does Pydantic add over `json.loads`?**
+`json.loads` only tells me it's valid JSON. Pydantic checks fields, types and allowed values, gives me a typed object, and
+raises a clear error if something is wrong.
+
+**Q: `json_object` or a schema-enforced call?**
+Schema-enforced (`.parse()` in the OpenAI SDK). `json_object` promises valid JSON but not my fields.
+
+**Q: With an enforced schema, what can still go wrong?**
+The reply can be cut off by the token cap, the model can refuse, or the values can be untrue: a right shape isn't a right answer.
+
+**Q: The model adds a field you didn't ask for. Does Pydantic fail?**
+No, extras are ignored by default. Set `extra="forbid"` if they should fail.

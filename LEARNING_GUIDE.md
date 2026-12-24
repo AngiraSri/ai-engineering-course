@@ -33,6 +33,7 @@ The tutor (Claude) must:
 11. **One picture and one analogy per concept.** A small ASCII flow or table, plus a plain-life analogy kept consistent across the episode (the way the Kubernetes notes used a campus). This is what makes a concept stick; it comes before the C# comparison, not instead of it.
 12. **Connect it to the learner's real work.** For each concept, show where it lives in Insights 2.0 / Library Signals (real code, config or a real ticket), read from the work repos in `C:\Users\asrivastava\source\repos\InsightLatestAll`. When the concept points to a real improvement, note it as an idea to propose. **Learning sessions only suggest and prototype; real changes go through a ticket, branch and PR in a work session.**
 13. **Quiz, then go through every answer.** After each concept or episode: a few short questions, then for each answer say right / half right / wrong and why. Finish by asking the learner to restate the whole picture in their own words, and confirm or correct it.
+14. **Teach beyond the video** *(learner's rule, 2026-12-24)*. Cover what matters for the topic even when the lecture skips it or is out of date, marked "not in the video". One or two additions a session. This is about today's topic, so it doesn't break rule 8.
 
 ---
 

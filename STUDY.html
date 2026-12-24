@@ -54,7 +54,7 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
 <section class="band"><div class="wrap">
   <span class="tab">AI engineering course · map</span>
   <h1>Every AI app is one call, resent with its history</h1>
-  <p class="lede">What Episodes 01–04 and the model-choice session built, as one picture. <b>The app builds a list of messages and sends all of it, every call. The model remembers nothing.</b> Each episode adds one piece. Grey dashed pieces are next.</p>
+  <p class="lede">What Episodes 01–05 and the model-choice session built, as one picture. <b>The app builds a list of messages and sends all of it, every call. The model remembers nothing.</b> Each episode adds one piece.</p>
   <figure>
     <svg viewBox="0 0 900 360" role="img" aria-label="An app builds a request (model, messages with system, user and assistant roles, temperature), sends the whole list to a stateless model, gets a reply with a finish reason and token usage, appends it to its own history and resends everything on the next call.">
       <defs>
@@ -103,9 +103,9 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
         <text x="676" y="112">not a source of truth</text>
         <text x="676" y="138" fill="var(--red)" font-weight="600">remembers nothing</text>
         <text x="676" y="158" fill="var(--mute)">Ep 02–03</text>
-        <rect x="704" y="196" width="180" height="46" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".55"/>
-        <text x="716" y="215" font-size="12" opacity=".55">reply as checked JSON</text>
-        <text x="716" y="232" font-size="12" opacity=".55">Ep 05, next</text>
+        <rect x="704" y="196" width="180" height="46" fill="none" stroke="var(--slate)" stroke-width="1.5"/>
+        <text x="716" y="215" font-size="12">reply as checked JSON</text>
+        <text x="716" y="232" font-size="12" fill="var(--mute)">Pydantic · Ep 05</text>
         <!-- arrows -->
         <line x1="366" y1="72" x2="654" y2="72" stroke="currentColor" stroke-width="1.5" marker-end="url(#a)"/>
         <text x="510" y="64" text-anchor="middle">sends the whole list, every call</text>
@@ -121,7 +121,7 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
         <text x="660" y="322" font-size="12" fill="var(--mute)">custom temperature.</text>
       </g>
     </svg>
-    <figcaption>The red loop is the whole of Ep 02: each reply is appended to the app's history and the full list goes back next call. System (Ep 03) goes first and sets the rules; temperature sets how varied the answer is, not how true. max_tokens (Ep 04) caps only the reply; finish_reason says if it was cut off, and usage is the bill, including a reasoning model's hidden thinking.</figcaption>
+    <figcaption>The red loop is the whole of Ep 02: each reply is appended to the app's history and the full list goes back next call. System (Ep 03) goes first and sets the rules; temperature sets how varied the answer is, not how true. max_tokens (Ep 04) caps only the reply; finish_reason says if it was cut off, and usage is the bill, including a reasoning model's hidden thinking. With a schema (Ep 05) the reply comes back as JSON, and Pydantic checks its shape before the code uses it.</figcaption>
   </figure>
 </div></section>
 
@@ -143,12 +143,14 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
     messages=messages,                               <span class="c"># Ep 02: the whole list</span>
     temperature=0.7,                                 <span class="c"># Ep 03: variety, not truth (default is 1)</span>
     max_tokens=500,                                  <span class="c"># Ep 04: caps the output only (newer models: max_completion_tokens)</span>
+    response_format={<span class="r">"type"</span>: <span class="r">"json_object"</span>},         <span class="c"># Ep 05: reply in JSON (or .parse() with a class)</span>
 )
 
 <span class="n">answer</span> = response.choices[0].message.content      <span class="c"># Ep 02: list of answers, take the first</span>
 messages.append({<span class="n">"role"</span>: <span class="r">"assistant"</span>, <span class="n">"content"</span>: answer})  <span class="c"># Ep 02: YOU keep the history</span>
 <span class="n">reason</span> = response.choices[0].finish_reason        <span class="c"># Ep 04: "stop" = finished, "length" = cut off</span>
-<span class="n">usage</span> = response.usage                              <span class="c"># Ep 04: prompt / completion / total tokens = the bill</span></pre>
+<span class="n">usage</span> = response.usage                              <span class="c"># Ep 04: prompt / completion / total tokens = the bill</span>
+<span class="n">theme</span> = Theme.model_validate_json(answer)          <span class="c"># Ep 05: the guard: fields, types, allowed values</span></pre>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -167,7 +169,8 @@ const EPS=[
  {n:"Ep 03",t:"System role + temperature",lines:["system = developer's rules; user = the person; assistant = its earlier replies.","System usually beats user (9 of 9 in my test), but check in code what matters.","<span class='big'>Temperature = variety, not truth.</span> Default is 1, not 0.","Claude: system= is a separate parameter; 5.5 rejects custom temperature."]},
  {n:"Ep 04",t:"Tokens explained",lines:["A token = a common chunk of text mapped to a number; the tokenizer converts both ways.","<span class='big'>Input = system + history + question + chat wrapper.</span> My 7-token question was billed as 24.","max_tokens caps the output only; you pay for what is produced.","finish_reason: stop = finished, length = cut off. Check it before saving a reply.","Where I went wrong: prompt and PROMPT are two different names; open the bigger box first (message, then content)."]},
  {n:"Session 3",t:"Choosing a model",lines:["Pick the cheapest model that is good enough: start small, fix the prompt, then move up.","<span class='big'>Compare cost per call, not price per token.</span> Luna: cheaper per token, about 4 times more per call.","Reasoning models think in hidden tokens: billed as output, counted inside the cap.","Models get retired: name in one place, test again after changing it.","Where I went wrong: used the global COMMENT instead of the parameter prompt."]},
- {n:"Ep 05",t:"Pydantic + JSON",next:true,lines:["Making the reply come back as data the code can check."]}
+ {n:"Ep 05",t:"Pydantic + JSON",lines:["Code reads the reply, not a person: ask for JSON with named fields.","<span class='big'>Pydantic checks the shape, not the truth.</span>","json_object = valid JSON, schema only requested; .parse() = the API enforces my schema.","A reply that fails: retry, then log it and leave it out. Never save bad data.","Where I went wrong: str let 'angry' through (use Literal); a vague prompt gave the customer's name as the theme."]},
+ {n:"Ep 06",t:"First AI mini project",next:true,lines:["Putting the pieces together in one small app."]}
 ];
 document.getElementById("eps").innerHTML=EPS.map(e=>`<div class="ep${e.next?" next":""}"><h3>${esc(e.n)}<small>${esc(e.t)}</small></h3><ul>${e.lines.map(l=>`<li>${l}</li>`).join("")}</ul></div>`).join("");
 
@@ -198,7 +201,12 @@ const QA=[
  ["Session 3","Model A is cheaper per token than B. Is it cheaper to run?","Not always. A reasoning model bills hidden thinking as output: in my test 34 output tokens against 1, about 4 times the cost."],
  ["Session 3","The reply is empty and finish_reason is length. What happened?","A reasoning model with too small a cap: the thinking used all the tokens before any answer. Raise the cap or lower the reasoning effort."],
  ["Session 3","When is a small model the right choice?","Short, fixed-format, high-volume work like classification or relevance checks, where speed and cost matter most."],
- ["Session 3","Your model is being retired. What do you do?","Change the name in one place, rerun the same test examples, and check the parameters: gpt-6-luna rejects max_tokens and temperature=0."]
+ ["Session 3","Your model is being retired. What do you do?","Change the name in one place, rerun the same test examples, and check the parameters: gpt-6-luna rejects max_tokens and temperature=0."],
+ ["Ep 05","How do you get reliable data out of an LLM?","Define the shape as a Pydantic class, let the API enforce it, and say in the prompt what each field means. Validate, retry if it fails, then log it and leave it out. Check the content separately on real examples."],
+ ["Ep 05","What does Pydantic add over json.loads?","json.loads only says it's valid JSON. Pydantic checks fields, types and allowed values, gives a typed object and raises a clear error."],
+ ["Ep 05","json_object or a schema-enforced call?","Schema-enforced (.parse() in the OpenAI SDK). json_object promises valid JSON but not my fields."],
+ ["Ep 05","With an enforced schema, what can still go wrong?","A reply cut off by the cap, a refusal, or untrue values: a right shape isn't a right answer."],
+ ["Ep 05","The model adds a field you didn't ask for. Does Pydantic fail?","No, extras are ignored by default. Set extra='forbid' if they should fail."]
 ];
 const qa=document.getElementById("qa");
 qa.innerHTML=QA.map(([e,q,a])=>`<details><summary>${esc(q)} <span class="ep-tag">${esc(e)}</span></summary><p>${esc(a)}</p></details>`).join("");

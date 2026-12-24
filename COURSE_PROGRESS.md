@@ -15,8 +15,8 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 
 | | |
 |---|---|
-| **Episodes completed** | 4 |
-| **Current episode** | Next: Episode 05 — Pydantic + JSON. `gpt-4o-mini` shuts down 2027-01-14: move the course code to `gpt-6-luna` (`max_completion_tokens`, no custom temperature) |
+| **Episodes completed** | 5 |
+| **Current episode** | Next: Episode 06 — first AI mini project, first half (plan session 5). Use `gpt-6-luna`: `gpt-4o-mini` shuts down 2027-01-14 |
 | **Course length** | 8 weeks, ~40–45 episodes |
 | **Started** | 2026-08-01 |
 
@@ -31,6 +31,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 | 03 | System Role + Temperature | ✅* | 1 | 3–4 | [notes](Week1/episode-03-system-role-temperature/notes.md) | [assessment](Week1/episode-03-system-role-temperature/assessment.md) |
 | 04 | Tokens explained | ✅* | 1 | 3–3.5 | [notes](Week1/episode-04-tokens/notes.md) | [assessment](Week1/episode-04-tokens/assessment.md) |
 | — | Reading: choosing a model (plan session 3) | ✅ | 1 | 3.5 | [notes](Week1/session-03-choosing-a-model/notes.md) | [assessment](Week1/session-03-choosing-a-model/assessment.md) |
+| 05 | Pydantic + JSON | ✅ | 1 | pending | [notes](Week1/episode-05-pydantic-json/notes.md) | [assessment](Week1/episode-05-pydantic-json/assessment.md) |
 
 † Self-rated 4, with a documented split: **4 mechanical / 3 conceptual**. The conceptual items are on the [revisit list](LEARNING_JOURNAL.md#revisit-list) and will be re-checked in the Week 1 review.
 
