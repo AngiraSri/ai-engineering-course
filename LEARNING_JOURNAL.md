@@ -23,6 +23,7 @@ Kept here rather than scattered across entries — otherwise these get written d
 - [ ] **Habit, not content: answer every part of a multi-part question.** Three misses in Ep 01 were completeness, not comprehension. *(Applies to code review generally — errors of omission are harder to spot than errors of commission.)* **Ep 03: again** (temperature Q3, "what would you change" unanswered). Three episodes running. Count the question marks before answering.
 - [ ] **Write the core LLM call from memory.** Ep 03: `ask()` was copied; from memory it had a name typo, a wrong indent and a made-up model name. Redo at the start of the next session, error-free. *(Ep 03)* **Ep 04:** structure right, first try; still needed hints for the fields. Blank page next session.
 - [ ] **Which object holds what** in the response (`message.content`, `finish_reason`, `usage`). Practise by writing it, not by memorising. *(Ep 04)* **24 Dec:** hints needed in the warm-up, no hints an hour later.
+- [ ] **Joining Ep 01–05 into one picture, and remembering it.** Learner's worry on 24 Dec. Start each session with a 2-minute recall that includes one older episode; do the Week 1 review. *(Ep 05)*
 - [ ] **Use the parameter, not the global.** `PROMPT` in Ep 04, `COMMENT` on 24 Dec. No error, just wrong once the two differ.
 - [ ] **Python indentation is the block.** A 2-space `return` under 4-space lines is an `IndentationError`. *(Ep 03)*
 
@@ -128,3 +129,19 @@ All six TODOs were the learner's own work, a real step up from Ep 03, where `ask
 **Tutor note on this entry:**
 3.5 is fair: concepts about 4, writing the code about 3. The shaky point is real but moving: hints needed for the field
 names in the warm-up, none in `compare_models.py` later the same day. The input/output token comparison is the learner's own.
+
+---
+
+### Episode 05 — Pydantic + JSON
+**Date:** 2026-12-24 (second session of the day) · **Confidence:** 3–3.5 · **Assessment:** [Tier 1](Week1/episode-05-pydantic-json/assessment.md)
+
+**Most useful thing I learned:**
+> For the code it is difficult to deal with string format, that is why we must deal in JSON format. Pydantic helps us in doing this. It acts like a gatekeeper and checks the response from the LLM. It doesn't check if the content is correct, but it checks the format and any rules we describe. We have two ways: json_object, where we tell the schema in the prompt and have to validate it, and parse, where the API enforces the schema and we get the object of our class itself.
+
+**Hardest to grasp / still shaky on:**
+> Writing the code. And combining the whole concept from first to five: I don't know till what time I'll remember. We are slowly building the blocks, but how much I would remember, that is shaky to me.
+
+**Tutor note on this entry:**
+Fair rating. The learner went from "a library to read and write JSON" to "a gatekeeper that checks the format, not the
+content" in one session. The worry about forgetting is about time, not understanding: today's Ep 04 fields came back within
+an hour of practice. Answer: short recalls of older episodes at the start of each session, and the Week 1 review.

@@ -36,6 +36,10 @@ comment was sent with the `system` role. All three fixed first try, with a much 
 
 ## 4. Reflection
 
-_(to be filled in from the learner's own words)_
+Learner's words, shortened.
 
-**Confidence (1–5):** _(pending)_
+**Most useful:** For the code it is difficult to deal with string format, that is why we must deal in JSON format. Pydantic helps us in doing this. It acts like a gatekeeper and checks the response from the LLM. It doesn't check if the content is correct, but it checks the format and any rules we describe. We have two ways: json_object, where we tell the schema in the prompt and have to validate it, and parse, where the API enforces the schema and we get the object of our class itself.
+
+**Hardest / shaky:** Writing the code. And combining the whole concept from first to five: I don't know till what time I'll remember. We are slowly building the blocks, but how much I would remember, that is shaky to me.
+
+**Confidence (1–5):** 3–3.5
