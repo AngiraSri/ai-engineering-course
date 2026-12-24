@@ -22,7 +22,8 @@ Kept here rather than scattered across entries — otherwise these get written d
 - [ ] **Hosted vs local model trade-offs** — cost per call, data privacy, network dependency, version drift. *(Ep 01 Q4 — will matter directly at the Week 8 deployment lectures.)*
 - [ ] **Habit, not content: answer every part of a multi-part question.** Three misses in Ep 01 were completeness, not comprehension. *(Applies to code review generally — errors of omission are harder to spot than errors of commission.)* **Ep 03: again** (temperature Q3, "what would you change" unanswered). Three episodes running. Count the question marks before answering.
 - [ ] **Write the core LLM call from memory.** Ep 03: `ask()` was copied; from memory it had a name typo, a wrong indent and a made-up model name. Redo at the start of the next session, error-free. *(Ep 03)* **Ep 04:** structure right, first try; still needed hints for the fields. Blank page next session.
-- [ ] **Which object holds what** in the response (`message.content`, `finish_reason`, `usage`). Practise by writing it, not by memorising. *(Ep 04)*
+- [ ] **Which object holds what** in the response (`message.content`, `finish_reason`, `usage`). Practise by writing it, not by memorising. *(Ep 04)* **24 Dec:** hints needed in the warm-up, no hints an hour later.
+- [ ] **Use the parameter, not the global.** `PROMPT` in Ep 04, `COMMENT` on 24 Dec. No error, just wrong once the two differ.
 - [ ] **Python indentation is the block.** A 2-space `return` under 4-space lines is an `IndentationError`. *(Ep 03)*
 
 ---

@@ -155,3 +155,32 @@ Check `finish_reason`: `length` means it hit the cap, `stop` means it finished. 
 
 **Q: Do you know the response fields of every provider by heart?**
 No. I know what to look for (text, why it stopped, tokens in and out) and check the names in the docs.
+
+---
+
+## Plan session 3 — Choosing a model
+
+**Remember**
+- **Pick the cheapest model that is good enough:** start small, test on real examples, fix the prompt, then move up.
+- **Compare cost per call, not price per token.** Luna is cheaper per token but cost about 4 times more on my test.
+- Reasoning models think in hidden tokens: billed as output, and counted inside the cap.
+- Models get retired: keep the name in one place, and test again after changing it.
+
+**Q: How do you choose a model for a feature?**
+Quality first, then speed and cost. I test a small model on real examples, improve the prompt, and move up only if it
+still isn't good enough. I compare the cost per call, not per token, and keep the name in config because models retire.
+
+**Q: Model A is cheaper per token than model B. Is it cheaper to run?**
+Not always. A reasoning model bills its hidden thinking as output. In my test the cheaper-per-token model used 34 output
+tokens against 1, and the call cost about 4 times more.
+
+**Q: The reply is empty and `finish_reason` is `length`. What happened?**
+It's a reasoning model and the cap was too small: the thinking used all the tokens before any answer was written. Raise
+the cap or lower the reasoning effort.
+
+**Q: When is a small model the right choice?**
+Short, fixed-format, high-volume work like classification or relevance checks, where speed and cost matter most.
+
+**Q: Your model is being retired. What do you do?**
+Change the name in one place, then run the same test examples on the new model. Check the parameters too: `gpt-6-luna`
+rejects `max_tokens` and `temperature=0`, which the old model accepted.

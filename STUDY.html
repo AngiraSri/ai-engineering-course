@@ -54,7 +54,7 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
 <section class="band"><div class="wrap">
   <span class="tab">AI engineering course · map</span>
   <h1>Every AI app is one call, resent with its history</h1>
-  <p class="lede">What Episodes 01–04 built, as one picture. <b>The app builds a list of messages and sends all of it, every call. The model remembers nothing.</b> Each episode adds one piece. Grey dashed pieces are next.</p>
+  <p class="lede">What Episodes 01–04 and the model-choice session built, as one picture. <b>The app builds a list of messages and sends all of it, every call. The model remembers nothing.</b> Each episode adds one piece. Grey dashed pieces are next.</p>
   <figure>
     <svg viewBox="0 0 900 360" role="img" aria-label="An app builds a request (model, messages with system, user and assistant roles, temperature), sends the whole list to a stateless model, gets a reply with a finish reason and token usage, appends it to its own history and resends everything on the next call.">
       <defs>
@@ -69,7 +69,7 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
         <rect x="36" y="56" width="330" height="272" fill="var(--bg)" stroke="var(--rule)"/>
         <text x="50" y="78" font-weight="600">The request you build</text>
         <rect x="52" y="90" width="298" height="28" fill="none" stroke="currentColor"/>
-        <text x="62" y="109">model = "gpt-4o-mini"</text><text x="340" y="109" text-anchor="end" fill="var(--mute)">Ep 02</text>
+        <text x="62" y="109">model = cheapest good enough</text><text x="340" y="109" text-anchor="end" fill="var(--mute)">Choosing</text>
         <text x="52" y="142" font-weight="600">messages = [ … ]</text><text x="350" y="142" text-anchor="end" fill="var(--mute)">Ep 02–03</text>
         <rect x="68" y="152" width="270" height="24" fill="var(--panel)" stroke="var(--slate)" stroke-width="1.5"/>
         <text x="78" y="169">system · standing rules (first)</text>
@@ -121,7 +121,7 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
         <text x="660" y="322" font-size="12" fill="var(--mute)">custom temperature.</text>
       </g>
     </svg>
-    <figcaption>The red loop is the whole of Ep 02: each reply is appended to the app's history and the full list goes back next call. System (Ep 03) goes first and sets the rules; temperature sets how varied the answer is, not how true. max_tokens (Ep 04) caps only the reply; finish_reason says if it was cut off, and usage is the bill.</figcaption>
+    <figcaption>The red loop is the whole of Ep 02: each reply is appended to the app's history and the full list goes back next call. System (Ep 03) goes first and sets the rules; temperature sets how varied the answer is, not how true. max_tokens (Ep 04) caps only the reply; finish_reason says if it was cut off, and usage is the bill, including a reasoning model's hidden thinking.</figcaption>
   </figure>
 </div></section>
 
@@ -139,10 +139,10 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
 ]
 
 <span class="n">response</span> = client.chat.completions.create(
-    model=<span class="r">"gpt-4o-mini"</span>,                             <span class="c"># Ep 02: which model</span>
+    model=<span class="r">"gpt-4o-mini"</span>,                             <span class="c"># Ep 02: which model (this one retires 14 Jan 2027)</span>
     messages=messages,                               <span class="c"># Ep 02: the whole list</span>
     temperature=0.7,                                 <span class="c"># Ep 03: variety, not truth (default is 1)</span>
-    max_tokens=500,                                  <span class="c"># Ep 04: caps the output only</span>
+    max_tokens=500,                                  <span class="c"># Ep 04: caps the output only (newer models: max_completion_tokens)</span>
 )
 
 <span class="n">answer</span> = response.choices[0].message.content      <span class="c"># Ep 02: list of answers, take the first</span>
@@ -166,7 +166,8 @@ const EPS=[
  {n:"Ep 02",t:"First LLM call",lines:["A call = key + client + model + list of messages.","<span class='big'>Stateless: the app resends the history every call, and decides how much.</span>","You pay per token, both ways; long chats cost more.","Knowledge cutoff: confidently wrong, without knowing it."]},
  {n:"Ep 03",t:"System role + temperature",lines:["system = developer's rules; user = the person; assistant = its earlier replies.","System usually beats user (9 of 9 in my test), but check in code what matters.","<span class='big'>Temperature = variety, not truth.</span> Default is 1, not 0.","Claude: system= is a separate parameter; 5.5 rejects custom temperature."]},
  {n:"Ep 04",t:"Tokens explained",lines:["A token = a common chunk of text mapped to a number; the tokenizer converts both ways.","<span class='big'>Input = system + history + question + chat wrapper.</span> My 7-token question was billed as 24.","max_tokens caps the output only; you pay for what is produced.","finish_reason: stop = finished, length = cut off. Check it before saving a reply.","Where I went wrong: prompt and PROMPT are two different names; open the bigger box first (message, then content)."]},
- {n:"Ep 05",t:"Pydantic + JSON",next:true,lines:["First a short reading on choosing a model, then Ep 05."]}
+ {n:"Session 3",t:"Choosing a model",lines:["Pick the cheapest model that is good enough: start small, fix the prompt, then move up.","<span class='big'>Compare cost per call, not price per token.</span> Luna: cheaper per token, about 4 times more per call.","Reasoning models think in hidden tokens: billed as output, counted inside the cap.","Models get retired: name in one place, test again after changing it.","Where I went wrong: used the global COMMENT instead of the parameter prompt."]},
+ {n:"Ep 05",t:"Pydantic + JSON",next:true,lines:["Making the reply come back as data the code can check."]}
 ];
 document.getElementById("eps").innerHTML=EPS.map(e=>`<div class="ep${e.next?" next":""}"><h3>${esc(e.n)}<small>${esc(e.t)}</small></h3><ul>${e.lines.map(l=>`<li>${l}</li>`).join("")}</ul></div>`).join("");
 
@@ -192,7 +193,12 @@ const QA=[
  ["Ep 04","How do you know a reply was cut off?","finish_reason is length (stop = finished). In Claude: stop_reason is max_tokens (end_turn = finished)."],
  ["Ep 04","A 1,000-token system message, 200 calls: cost?","200,000 input tokens before any question, because the stateless API gets the system message every time."],
  ["Ep 04","Cap 500, the model wrote 201. What are you billed?","201 output tokens plus the input. The cap is a limit, not a charge."],
- ["Ep 04","Do you know every provider's response fields by heart?","No. I know what to look for (text, why it stopped, tokens in and out) and check the names in the docs."]
+ ["Ep 04","Do you know every provider's response fields by heart?","No. I know what to look for (text, why it stopped, tokens in and out) and check the names in the docs."],
+ ["Session 3","How do you choose a model for a feature?","Quality first, then speed and cost. Test a small model on real examples, improve the prompt, move up only if needed. Compare cost per call, and keep the name in config because models retire."],
+ ["Session 3","Model A is cheaper per token than B. Is it cheaper to run?","Not always. A reasoning model bills hidden thinking as output: in my test 34 output tokens against 1, about 4 times the cost."],
+ ["Session 3","The reply is empty and finish_reason is length. What happened?","A reasoning model with too small a cap: the thinking used all the tokens before any answer. Raise the cap or lower the reasoning effort."],
+ ["Session 3","When is a small model the right choice?","Short, fixed-format, high-volume work like classification or relevance checks, where speed and cost matter most."],
+ ["Session 3","Your model is being retired. What do you do?","Change the name in one place, rerun the same test examples, and check the parameters: gpt-6-luna rejects max_tokens and temperature=0."]
 ];
 const qa=document.getElementById("qa");
 qa.innerHTML=QA.map(([e,q,a])=>`<details><summary>${esc(q)} <span class="ep-tag">${esc(e)}</span></summary><p>${esc(a)}</p></details>`).join("");
