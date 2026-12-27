@@ -22,6 +22,22 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 
 ---
 
+## Where I am
+
+**Level now: Beginner** (2026-12-27). A level changes on evidence, not on time passed.
+
+| Level | I'm there when I can | Expected | Status |
+|---|---|---|---|
+| **Beginner** | Write a typed LLM call and fix its errors with a few hints | Month 1 | 🔄 now |
+| **Intermediate** | Build a small RAG app and a simple agent mostly unaided, and explain the choices | End of month 3 | ⬜ |
+| **Advanced** | Evaluate, secure and deploy an LLM app, and design one on a whiteboard | End of month 5 | ⬜ |
+| **Interview-ready** | Show one complete project and answer the Q&A sheet aloud without notes | Month 6 | ⬜ |
+
+**Can do now:** a typed call with `.parse()`, nested classes, optional fields, reading a traceback.
+**Not yet:** the whole call from a blank page without hints; handling a failed or cut-off reply in code.
+
+---
+
 ## Week 1 — Foundations & Setup
 
 | Ep | Title | Status | Tier | Confidence | Notes | Assessment |
@@ -36,7 +52,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 
 † Self-rated 4, with a documented split: **4 mechanical / 3 conceptual**. The conceptual items are on the [revisit list](LEARNING_JOURNAL.md#revisit-list) and will be re-checked in the Week 1 review.
 
-**Week 1 review:** ⬜ not started — run before Week 2 begins.
+**Week 1 review:** ⬜ not started — run at the end of plan session 6, with the mini project as its build.
 
 ---
 
