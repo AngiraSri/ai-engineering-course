@@ -150,7 +150,20 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
 messages.append({<span class="n">"role"</span>: <span class="r">"assistant"</span>, <span class="n">"content"</span>: answer})  <span class="c"># Ep 02: YOU keep the history</span>
 <span class="n">reason</span> = response.choices[0].finish_reason        <span class="c"># Ep 04: "stop" = finished, "length" = cut off</span>
 <span class="n">usage</span> = response.usage                              <span class="c"># Ep 04: prompt / completion / total tokens = the bill</span>
-<span class="n">theme</span> = Theme.model_validate_json(answer)          <span class="c"># Ep 05: the guard: fields, types, allowed values</span></pre>
+<span class="n">theme</span> = Theme.model_validate_json(answer)          <span class="c"># Ep 05: the guard: fields, types, allowed values</span>
+
+<span class="c"># Ep 06: the same call with a class: a list of objects inside an object, and fields that may be missing</span>
+class Experience(BaseModel):                         <span class="c"># Ep 06: ONE job</span>
+    company: str
+
+class Resume(BaseModel):
+    name: str
+    phone_number: str | None = None                  <span class="c"># Ep 06: optional, so None instead of an invented value</span>
+    experiences: list[Experience]                    <span class="c"># Ep 06: a class inside a class</span>
+    total_experience_years: float | None = None      <span class="c"># Ep 06: a number, so I can compare it</span>
+
+<span class="n">response</span> = client.chat.completions.parse(model=MODEL, messages=messages, response_format=Resume)
+<span class="n">resume</span> = response.choices[0].message.parsed         <span class="c"># Ep 06: a Python object, not JSON</span></pre>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -170,7 +183,8 @@ const EPS=[
  {n:"Ep 04",t:"Tokens explained",lines:["A token = a common chunk of text mapped to a number; the tokenizer converts both ways.","<span class='big'>Input = system + history + question + chat wrapper.</span> My 7-token question was billed as 24.","max_tokens caps the output only; you pay for what is produced.","finish_reason: stop = finished, length = cut off. Check it before saving a reply.","Where I went wrong: prompt and PROMPT are two different names; open the bigger box first (message, then content)."]},
  {n:"Session 3",t:"Choosing a model",lines:["Pick the cheapest model that is good enough: start small, fix the prompt, then move up.","<span class='big'>Compare cost per call, not price per token.</span> Luna: cheaper per token, about 4 times more per call.","Reasoning models think in hidden tokens: billed as output, counted inside the cap.","Models get retired: name in one place, test again after changing it.","Where I went wrong: used the global COMMENT instead of the parameter prompt."]},
  {n:"Ep 05",t:"Pydantic + JSON",lines:["Code reads the reply, not a person: ask for JSON with named fields.","<span class='big'>Pydantic checks the shape, not the truth.</span>","json_object = valid JSON, schema only requested; .parse() = the API enforces my schema.","A reply that fails: retry, then log it and leave it out. Never save bad data.","Where I went wrong: str let 'angry' through (use Literal); a vague prompt gave the customer's name as the theme."]},
- {n:"Ep 06",t:"First AI mini project",next:true,lines:["Putting the pieces together in one small app."]}
+ {n:"Ep 06",t:"Mini project, first half",lines:["<span class='big'>Prompt + text + class go in; a typed object comes out.</span> The model sends JSON; Pydantic turns it into the object.","The prompt asks, the class enforces. They must say the same thing.","Optional (str | None = None) when the text may not have it, so the model can say 'not found' instead of inventing.","If I'll do maths or compare sizes with it, make it a number, not text.","Where I went wrong: list[...] instead of [...]; the prompt's name in quotes; no response_format, so parsed was None; years as text."]},
+ {n:"Ep 06",t:"Mini project, second half",next:true,lines:["Compare the job with the resume, score it, and handle a bad reply."]}
 ];
 document.getElementById("eps").innerHTML=EPS.map(e=>`<div class="ep${e.next?" next":""}"><h3>${esc(e.n)}<small>${esc(e.t)}</small></h3><ul>${e.lines.map(l=>`<li>${l}</li>`).join("")}</ul></div>`).join("");
 
@@ -206,7 +220,12 @@ const QA=[
  ["Ep 05","What does Pydantic add over json.loads?","json.loads only says it's valid JSON. Pydantic checks fields, types and allowed values, gives a typed object and raises a clear error."],
  ["Ep 05","json_object or a schema-enforced call?","Schema-enforced (.parse() in the OpenAI SDK). json_object promises valid JSON but not my fields."],
  ["Ep 05","With an enforced schema, what can still go wrong?","A reply cut off by the cap, a refusal, or untrue values: a right shape isn't a right answer."],
- ["Ep 05","The model adds a field you didn't ask for. Does Pydantic fail?","No, extras are ignored by default. Set extra='forbid' if they should fail."]
+ ["Ep 05","The model adds a field you didn't ask for. Does Pydantic fail?","No, extras are ignored by default. Set extra='forbid' if they should fail."],
+ ["Ep 06","How do you match a resume to a job description with an LLM?","Turn both texts into typed objects first, then compare field by field: skills with skills, years with years."],
+ ["Ep 06","Why make a field optional in an LLM output class?","So the model can say 'not found' instead of making up a value. In my test a required int came back as 0 every time; the optional one came back as None."],
+ ["Ep 06","How do you extract repeating data, like jobs in a resume?","One class for a single item, and a list of that class in the parent: experiences: list[Experience]."],
+ ["Ep 06","What is the difference between JSON and a Python object?","JSON is text for sending and storing. A Python object lives in my program's memory, with fields I can use directly. Pydantic converts both ways."],
+ ["Ep 06","How do you read a Python traceback?","Bottom line for what went wrong, the lowest line from my own file for where, then trace the bad value back to where it was made."]
 ];
 const qa=document.getElementById("qa");
 qa.innerHTML=QA.map(([e,q,a])=>`<details><summary>${esc(q)} <span class="ep-tag">${esc(e)}</span></summary><p>${esc(a)}</p></details>`).join("");

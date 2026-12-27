@@ -16,7 +16,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 | | |
 |---|---|
 | **Episodes completed** | 5 |
-| **Current episode** | Next: Episode 06 — first AI mini project, first half (plan session 5). Use `gpt-6-luna`: `gpt-4o-mini` shuts down 2027-01-14 |
+| **Current episode** | Episode 06 — first half done (plan session 5); next: second half, matching and scoring (plan session 6). Use `gpt-6-luna`: `gpt-4o-mini` shuts down 2027-01-14 |
 | **Course length** | 8 weeks, ~40–45 episodes |
 | **Started** | 2026-08-01 |
 
@@ -32,6 +32,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 | 04 | Tokens explained | ✅* | 1 | 3–3.5 | [notes](Week1/episode-04-tokens/notes.md) | [assessment](Week1/episode-04-tokens/assessment.md) |
 | — | Reading: choosing a model (plan session 3) | ✅ | 1 | 3.5 | [notes](Week1/session-03-choosing-a-model/notes.md) | [assessment](Week1/session-03-choosing-a-model/assessment.md) |
 | 05 | Pydantic + JSON | ✅ | 1 | 3–3.5 | [notes](Week1/episode-05-pydantic-json/notes.md) | [assessment](Week1/episode-05-pydantic-json/assessment.md) |
+| 06 | First AI mini project | 🔄 first half done | 1 | 3 (first half) | [notes](Week1/episode-06-mini-project/notes.md) | [assessment](Week1/episode-06-mini-project/assessment.md) |
 
 † Self-rated 4, with a documented split: **4 mechanical / 3 conceptual**. The conceptual items are on the [revisit list](LEARNING_JOURNAL.md#revisit-list) and will be re-checked in the Week 1 review.
 
@@ -65,6 +66,7 @@ See the [rolling revisit list](LEARNING_JOURNAL.md#revisit-list) for specific to
 |---|---|---|---|
 | 03 | Writing the core LLM call from memory (concepts ~4, code ~3) | 3–4 | 🔄 Ep 04: structure right, fields needed hints |
 | 04 | Core call plus text, finish reason and usage from a blank page | 3–3.5 | 🔄 24 Dec: hints needed in the warm-up, then all fields right unaided in `compare_models.py` |
+| 06 | Structured output in a small app; JSON vs Python object | 3 (first half) | ⬜ |
 
 ---
 

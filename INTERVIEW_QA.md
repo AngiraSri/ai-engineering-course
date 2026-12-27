@@ -211,3 +211,31 @@ The reply can be cut off by the token cap, the model can refuse, or the values c
 
 **Q: The model adds a field you didn't ask for. Does Pydantic fail?**
 No, extras are ignored by default. Set `extra="forbid"` if they should fail.
+
+---
+
+## Episode 06 — First AI mini project (first half)
+
+**Remember**
+- **Prompt + text + class go in; a typed object comes out.** The model sends JSON; Pydantic turns it into the object.
+- The prompt asks, the class enforces. They must say the same thing.
+- Optional (`str | None = None`) when the text may not have it, so the model can say "not found" instead of inventing.
+- If I'll do maths or compare sizes with it, make it a number, not text.
+
+**Q: How do you match a resume to a job description with an LLM?**
+Turn both texts into typed objects first, then compare field by field: skills with skills, years with years. Comparing
+raw text with raw text is hard to check and hard to explain.
+
+**Q: Why make a field optional in an LLM output class?**
+So the model can say "not found" instead of making up a value. In my test a required `int` came back as `0` every time
+the text didn't mention it; the optional one came back as `None`.
+
+**Q: How do you extract repeating data, like jobs in a resume?**
+One class for a single item, and a list of that class in the parent: `experiences: list[Experience]`.
+
+**Q: What is the difference between JSON and a Python object?**
+JSON is text for sending and storing. A Python object lives in my program's memory, with fields I can use directly.
+Pydantic converts both ways.
+
+**Q: How do you read a Python traceback?**
+Bottom line for what went wrong, the lowest line from my own file for where, then trace the bad value back to where it was made.

@@ -25,6 +25,8 @@ Kept here rather than scattered across entries — otherwise these get written d
 - [ ] **Which object holds what** in the response (`message.content`, `finish_reason`, `usage`). Practise by writing it, not by memorising. *(Ep 04)* **24 Dec:** hints needed in the warm-up, no hints an hour later.
 - [ ] **Joining Ep 01–05 into one picture, and remembering it.** Learner's worry on 24 Dec. Start each session with a 2-minute recall that includes one older episode; do the Week 1 review. *(Ep 05)*
 - [ ] **Use the parameter, not the global.** `PROMPT` in Ep 04, `COMMENT` on 24 Dec. No error, just wrong once the two differ.
+- [ ] **JSON vs Python object.** JSON is text to send or print; the object is what the code works with. *(Ep 06, learner's question)*
+- [ ] **Numbers as numbers.** Total years was `int`, then `str`; it needs `float`. *(Ep 06)*
 - [ ] **Python indentation is the block.** A 2-space `return` under 4-space lines is an `IndentationError`. *(Ep 03)*
 
 ---
@@ -145,3 +147,19 @@ names in the warm-up, none in `compare_models.py` later the same day. The input/
 Fair rating. The learner went from "a library to read and write JSON" to "a gatekeeper that checks the format, not the
 content" in one session. The worry about forgetting is about time, not understanding: today's Ep 04 fields came back within
 an hour of practice. Answer: short recalls of older episodes at the start of each session, and the Week 1 review.
+
+---
+
+### Episode 06 — First AI mini project (first half)
+**Date:** 2026-12-25 to 2026-12-27 · **Confidence:** 3 · **Assessment:** [Tier 1](Week1/episode-06-mini-project/assessment.md)
+
+**Most useful thing I learned:**
+> The model is sending us the JSON. We send the form with the help of the class, the model fills up that form and sends the JSON. And because we are using Pydantic and parsed, we get the Python object.
+
+**Hardest to grasp / still shaky on:**
+> Nothing as such. I'm learning right now, and maybe it's just that the confidence is not there.
+
+**Tutor note on this entry:**
+A 3 is honest, and the work was a little better than that. The first parser needed help with errors. The second, with a
+nested class and optional fields, was already working when it came for review. The learner asked how to read an error rather than for the fix, which
+is the habit that builds the confidence.
