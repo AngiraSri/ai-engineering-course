@@ -115,6 +115,18 @@ Python convention ([PEP 8](https://peps.python.org/pep-0008/)): functions and va
 
 ---
 
+### Imports go box first, then tool **[hit — Week 1 review]**
+
+`from openai import OpenAI`, not `import OpenAI from openai`. The package is in small letters, the class in capitals.
+Importing `load_dotenv` isn't enough: call it with `load_dotenv()`, before `OpenAI()`.
+
+### Changing what a function returns, but not its callers **[hit — Ep 06]**
+
+`match_resume` started returning the parsed object, but the caller still added `.choices[0].message.parsed`: `AttributeError`,
+and only when that line runs. After changing a function, search for every place that calls it.
+
+---
+
 ## Project and environment
 
 ### Forgetting the virtual environment **[hit — conceptually]**

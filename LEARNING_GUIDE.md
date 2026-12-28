@@ -103,6 +103,7 @@ When the lecture's approach is outdated but still supported, the default is **fo
 **Step 5 — Learner writes the code.** The tutor sets up the file and explains what each part must do. *(Changed 2026-12-21, Ep 03: the learner copied the code, then could not write it from memory.)*
 - **Boilerplate** (loops, printing, setup): anyone may write it, tutor or copied.
 - **The new concept's core** (usually 5–10 lines, e.g. the API call): the learner writes it **from memory**, typos fine. Can't remember → read it for one minute, close it, type it again.
+- **Decision logic** (rules, edge cases): the learner writes it. Moving code, imports, small fixes and repeats of something already done once: the tutor *(agreed 2026-12-28)*. The learner reviews the tutor's code.
 - **Every line explained:** the tutor asks about one line at random; the learner explains it.
 
 Why: everyday work is AI-assisted, but interviews ask for live Python with no help, and you can't judge code you couldn't write yourself.

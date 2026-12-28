@@ -1,13 +1,9 @@
 # Episode 06 — Assessment
 
-> **RESUME HERE (plan session s06, second half).** Both parsers work. Next: compare a `JobD` with a `Resume` and give a
-> score with reasons, then add one check for a cut-off or unreadable reply. Start with a 2-minute recall that includes
-> JSON vs Python object. Decide whether to watch 27:00–54:00 or teach it during the build.
-
 | | |
 |---|---|
 | **Tier** | 1 (concept checks + code) |
-| **Date** | First half: 2026-12-25 to 2026-12-27 |
+| **Date** | First half: 2026-12-25 to 2026-12-27. Second half: 2026-12-28 |
 | **Notes** | [notes.md](notes.md) |
 
 Answers are the learner's own, given in chat, shortened here without changing meaning.
@@ -55,3 +51,34 @@ Learner's words, shortened.
 **Hardest / shaky:** Nothing as such. I'm learning right now, and maybe it's just that the confidence is not there.
 
 **Confidence (1–5):** 3
+
+---
+
+# Second half (plan session s06, 2026-12-28)
+
+## 6. Recall (3.5/4)
+
+1. JSON vs Python object. → Half right: `null` / `None` and "JSON is for communication", but said the LLM returns the object. It sends JSON text; Pydantic makes the object.
+2. A required `phone_number: str`. → Right.
+3. Cut-off reply. → Right.
+4. Cheaper per token, dearer per call. → Right, reasoning tokens included.
+
+## 7. Coding: the matcher
+
+- **Learner's own ideas:** `prompts.py`, `config.py`, `input.py`, one shared client file, a folder for the classes, and "check the 3 years before calling the LLM".
+- **Written by the learner:** both parsers made reusable, `MatchResult`, `match_resume`, `meets_minimum_experience`, and the 5 blanks of the retry loop.
+- **Bugs found in review:** `>` instead of `>=` (exactly 3 years was rejected); a job with no minimum rejected everyone; a function changed but not the line that calls it.
+- **From the tutor:** the shared `ask_llm`, the structure of the retry loop, small fixes.
+- **Couldn't write** the retry loop from a description: `try / except`, `continue` and `raise` were new.
+
+Tested: score 88 in repeated runs; cut-off and refusal cases simulated, all four outcomes right.
+
+## 8. Reflection
+
+Learner's words, shortened.
+
+**Most useful:** This was more of the revision point of view: connecting the dots, how exactly the call should happen, and which fields we look for.
+
+**Shaky:** The concepts are okay. The one-liners. And the code: `from package import class`, package in small letters, class in capitals; where exactly the objects are. "I remember it, I have coded it, but I keep forgetting it."
+
+**Confidence (1–5):** 3 for the mini project

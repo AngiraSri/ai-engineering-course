@@ -15,17 +15,20 @@ Kept here rather than scattered across entries — otherwise these get written d
 
 *From Ep 01 — flagged by the assessment rather than self-identified:*
 
-- [ ] **Importing a Python file executes it** — the `if __name__ == "__main__":` guard, and why top-level code is live on import. *(Ep 01 Q3 — hadn't encountered this. In [PYTHON_GOTCHAS.md](PYTHON_GOTCHAS.md); will return as a debugging challenge.)*
+- [x] ~~**Importing a Python file executes it** — the `if __name__ == "__main__":` guard.~~ *(Ep 01 Q3 → 28 Dec: used in the mini project and explained back correctly.)*
 - [x] ~~**`pyproject.toml` vs `uv.lock`** — manifest vs lockfile.~~ *(Ep 01 Q2 → resolved in Ep 02: `uv add openai python-dotenv` installed **18** packages for the 2 requested. `pyproject.toml` records the 2 as a range; `uv.lock` pins all 18 exactly. Demonstrated, not just explained.)*
 - [ ] **Truthiness** — `if not x` fires for `None`, `""`, `0`, `[]`, `{}`. Fine for the API-key check; a bug waiting to happen for anything numeric. *(Ep 02)*
 - [ ] **Finishing a fix, not just spotting the bug.** Ep 02: found 5/5 bugs, then shipped a fix containing 3 new ones — including omitting the very validation just identified as missing. *(The Ep 01 "errors of omission" pattern, moved from spotting to finishing.)*
 - [ ] **Hosted vs local model trade-offs** — cost per call, data privacy, network dependency, version drift. *(Ep 01 Q4 — will matter directly at the Week 8 deployment lectures.)*
 - [ ] **Habit, not content: answer every part of a multi-part question.** Three misses in Ep 01 were completeness, not comprehension. *(Applies to code review generally — errors of omission are harder to spot than errors of commission.)* **Ep 03: again** (temperature Q3, "what would you change" unanswered). Three episodes running. Count the question marks before answering.
-- [ ] **Write the core LLM call from memory.** Ep 03: `ask()` was copied; from memory it had a name typo, a wrong indent and a made-up model name. Redo at the start of the next session, error-free. *(Ep 03)* **Ep 04:** structure right, first try; still needed hints for the fields. Blank page next session.
-- [ ] **Which object holds what** in the response (`message.content`, `finish_reason`, `usage`). Practise by writing it, not by memorising. *(Ep 04)* **24 Dec:** hints needed in the warm-up, no hints an hour later.
-- [ ] **Joining Ep 01–05 into one picture, and remembering it.** Learner's worry on 24 Dec. Start each session with a 2-minute recall that includes one older episode; do the Week 1 review. *(Ep 05)*
+- [ ] **Write the core LLM call from memory.** Ep 03: `ask()` was copied; from memory it had a name typo, a wrong indent and a made-up model name. Redo at the start of the next session, error-free. *(Ep 03)* **Ep 04:** structure right, first try; still needed hints for the fields. Blank page next session. **28 Dec:** whole structure right from a blank page; wrong import order, `load_dotenv()` not called, `usage` in the wrong place. Runs after hints. Repeat in the warm-up.
+- [ ] **Which object holds what** in the response (`message.content`, `finish_reason`, `usage`). Practise by writing it, not by memorising. *(Ep 04)* **24 Dec:** hints needed in the warm-up, no hints an hour later. **28 Dec:** `content` and `finish_reason` right, `usage` wrong: it is on `response`, not in `choices`.
+- [ ] **Joining Ep 01–05 into one picture, and remembering it.** Learner's worry on 24 Dec. Start each session with a 2-minute recall that includes one older episode; do the Week 1 review. *(Ep 05)* **28 Dec:** review done, 4 of 7 fully right and 3 mostly.
+- [ ] **Imports:** `from package import thing`. *(28 Dec)*
+- [ ] **Retry loop with `try / except`** from memory; done with 5 blanks on 28 Dec. *(Ep 06)*
+- [ ] **Saying it in one line.** Knows the concept, wants the short version ready. Ask for one-line answers in every recall. *(28 Dec)*
 - [ ] **Use the parameter, not the global.** `PROMPT` in Ep 04, `COMMENT` on 24 Dec. No error, just wrong once the two differ.
-- [ ] **JSON vs Python object.** JSON is text to send or print; the object is what the code works with. *(Ep 06, learner's question)*
+- [ ] **JSON vs Python object.** JSON is text to send or print; the object is what the code works with. *(Ep 06, learner's question)* **28 Dec:** half right; the LLM sends JSON, Pydantic makes the object.
 - [ ] **Numbers as numbers.** Total years was `int`, then `str`; it needs `float`. *(Ep 06)*
 - [ ] **Python indentation is the block.** A 2-space `return` under 4-space lines is an `IndentationError`. *(Ep 03)*
 
@@ -163,3 +166,19 @@ an hour of practice. Answer: short recalls of older episodes at the start of eac
 A 3 is honest, and the work was a little better than that. The first parser needed help with errors. The second, with a
 nested class and optional fields, was already working when it came for review. The learner asked how to read an error rather than for the fix, which
 is the habit that builds the confidence.
+
+---
+
+### Episode 06 — First AI mini project (second half) and Week 1 review
+**Date:** 2026-12-28 · **Confidence:** 3 (mini project), 3 (whole Week 1 picture) · **Assessment:** [Tier 1](Week1/episode-06-mini-project/assessment.md) · [Week 1 review](Week1/week-1-review.md)
+
+**Most useful thing I learned:**
+> This was more of the revision point of view. It's like connecting the dots, how exactly the call should happen, which are the fields which we look for.
+
+**Hardest to grasp / still shaky on:**
+> The concepts I'm okay. The one-liners, maybe I'm still shaky, but I know the overall concept, I'll be able to explain. And then obviously the code: from package import the class, package in smaller case, class in upper case. Where exactly these objects are present. I know I remember it, I have coded it, but I keep forgetting it.
+
+**Tutor note on this entry:**
+3 and 3 are fair: concepts nearer 4, code nearer 2.5. The learner asked whether to stop writing code, then saw that concepts
+alone won't pass an interview. Agreed: a short list of patterns from memory, a 5-minute warm-up each session, and the rest
+written by the tutor. "The system message is an ask, it doesn't enforce anything" is the learner's own line.

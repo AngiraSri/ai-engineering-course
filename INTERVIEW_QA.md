@@ -239,3 +239,33 @@ Pydantic converts both ways.
 
 **Q: How do you read a Python traceback?**
 Bottom line for what went wrong, the lowest line from my own file for where, then trace the bad value back to where it was made.
+
+---
+
+## Episode 06 — First AI mini project (second half)
+
+**Remember**
+- **Exact rules go in code; judgement goes to the LLM.**
+- The system message is an ask. It doesn't enforce anything.
+- Cut-off reply: raise the limit, retry, then fail with a clear error. Never retry a refusal.
+- **From** the box, **import** the tool: `from openai import OpenAI`. Package small, class in capitals.
+
+**Q: Why ask an LLM for reasons along with a score?**
+The score is the model's judgement, not a measurement, and it can change between runs. Reasons let a person check it.
+
+**Q: Why check the years of experience in code and not with the LLM?**
+It has one exact answer. Code gets it right every time, I can test it, and it saves a call.
+
+**Q: What do you do when an LLM reply is cut off?**
+Detect it, never save it, retry with a higher limit, then fail with a clear error. With `.create()` I check `finish_reason`;
+with `.parse()` the SDK raises an error and I catch it.
+
+**Q: Why not retry a refusal with a bigger token limit?**
+More room doesn't change the model's decision, and I'd pay again.
+
+**Q: What does `if __name__ == "__main__":` do?**
+Importing a file runs its top-level code. This keeps some code for when the file is run directly, so others can import its
+functions safely.
+
+**Q: Why send every LLM call through one function?**
+The model name, limits, retries and errors are handled once, so a change is made in one place.

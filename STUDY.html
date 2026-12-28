@@ -54,7 +54,7 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
 <section class="band"><div class="wrap">
   <span class="tab">AI engineering course · map</span>
   <h1>Every AI app is one call, resent with its history</h1>
-  <p class="lede">What Episodes 01–05 and the model-choice session built, as one picture. <b>The app builds a list of messages and sends all of it, every call. The model remembers nothing.</b> Each episode adds one piece.</p>
+  <p class="lede">What Episodes 01–06 and the model-choice session built, as one picture. <b>The app builds a list of messages and sends all of it, every call. The model remembers nothing.</b> Each episode adds one piece.</p>
   <figure>
     <svg viewBox="0 0 900 360" role="img" aria-label="An app builds a request (model, messages with system, user and assistant roles, temperature), sends the whole list to a stateless model, gets a reply with a finish reason and token usage, appends it to its own history and resends everything on the next call.">
       <defs>
@@ -106,6 +106,8 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
         <rect x="704" y="196" width="180" height="46" fill="none" stroke="var(--slate)" stroke-width="1.5"/>
         <text x="716" y="215" font-size="12">reply as checked JSON</text>
         <text x="716" y="232" font-size="12" fill="var(--mute)">Pydantic · Ep 05</text>
+        <rect x="704" y="248" width="180" height="26" fill="none" stroke="var(--slate)" stroke-width="1.5"/>
+        <text x="716" y="265" font-size="12">cut off? retry · Ep 06</text>
         <!-- arrows -->
         <line x1="366" y1="72" x2="654" y2="72" stroke="currentColor" stroke-width="1.5" marker-end="url(#a)"/>
         <text x="510" y="64" text-anchor="middle">sends the whole list, every call</text>
@@ -121,7 +123,7 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
         <text x="660" y="322" font-size="12" fill="var(--mute)">custom temperature.</text>
       </g>
     </svg>
-    <figcaption>The red loop is the whole of Ep 02: each reply is appended to the app's history and the full list goes back next call. System (Ep 03) goes first and sets the rules; temperature sets how varied the answer is, not how true. max_tokens (Ep 04) caps only the reply; finish_reason says if it was cut off, and usage is the bill, including a reasoning model's hidden thinking. With a schema (Ep 05) the reply comes back as JSON, and Pydantic checks its shape before the code uses it.</figcaption>
+    <figcaption>The red loop is the whole of Ep 02: each reply is appended to the app's history and the full list goes back next call. System (Ep 03) goes first and sets the rules; temperature sets how varied the answer is, not how true. max_tokens (Ep 04) caps only the reply; finish_reason says if it was cut off, and usage is the bill, including a reasoning model's hidden thinking. With a schema (Ep 05) the reply comes back as JSON, and Pydantic checks its shape before the code uses it. If it was cut off, the app raises the limit and tries again, then fails with a clear error (Ep 06).</figcaption>
   </figure>
 </div></section>
 
@@ -163,7 +165,21 @@ class Resume(BaseModel):
     total_experience_years: float | None = None      <span class="c"># Ep 06: a number, so I can compare it</span>
 
 <span class="n">response</span> = client.chat.completions.parse(model=MODEL, messages=messages, response_format=Resume)
-<span class="n">resume</span> = response.choices[0].message.parsed         <span class="c"># Ep 06: a Python object, not JSON</span></pre>
+<span class="n">resume</span> = response.choices[0].message.parsed         <span class="c"># Ep 06: a Python object, not JSON</span>
+
+<span class="c"># Ep 06: the retry loop. With .parse(), a cut-off reply is an error, not a response</span>
+for attempt in range(3):
+    try:
+        response = client.chat.completions.parse(model=MODEL, messages=messages,
+                                                 response_format=Resume, max_completion_tokens=max_tokens)
+    except LengthFinishReasonError:                  <span class="c"># from openai import LengthFinishReasonError</span>
+        max_tokens = max_tokens * 2                  <span class="c"># more room, then try again</span>
+        continue
+    parsed = response.choices[0].message.parsed
+    if parsed is None:                               <span class="c"># refused: don't retry</span>
+        raise RuntimeError(<span class="r">"The model refused to answer"</span>)
+    return parsed                                    <span class="c"># inside a function: success, leave the loop</span>
+raise RuntimeError(<span class="r">"Reply cut off 3 times"</span>)</pre>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -184,7 +200,8 @@ const EPS=[
  {n:"Session 3",t:"Choosing a model",lines:["Pick the cheapest model that is good enough: start small, fix the prompt, then move up.","<span class='big'>Compare cost per call, not price per token.</span> Luna: cheaper per token, about 4 times more per call.","Reasoning models think in hidden tokens: billed as output, counted inside the cap.","Models get retired: name in one place, test again after changing it.","Where I went wrong: used the global COMMENT instead of the parameter prompt."]},
  {n:"Ep 05",t:"Pydantic + JSON",lines:["Code reads the reply, not a person: ask for JSON with named fields.","<span class='big'>Pydantic checks the shape, not the truth.</span>","json_object = valid JSON, schema only requested; .parse() = the API enforces my schema.","A reply that fails: retry, then log it and leave it out. Never save bad data.","Where I went wrong: str let 'angry' through (use Literal); a vague prompt gave the customer's name as the theme."]},
  {n:"Ep 06",t:"Mini project, first half",lines:["<span class='big'>Prompt + text + class go in; a typed object comes out.</span> The model sends JSON; Pydantic turns it into the object.","The prompt asks, the class enforces. They must say the same thing.","Optional (str | None = None) when the text may not have it, so the model can say 'not found' instead of inventing.","If I'll do maths or compare sizes with it, make it a number, not text.","Where I went wrong: list[...] instead of [...]; the prompt's name in quotes; no response_format, so parsed was None; years as text."]},
- {n:"Ep 06",t:"Mini project, second half",next:true,lines:["Compare the job with the resume, score it, and handle a bad reply."]}
+ {n:"Ep 06",t:"Mini project, second half",lines:["<span class='big'>Exact rules go in code; judgement goes to the LLM.</span>","The system message is an ask. It doesn't enforce anything.","Cut-off reply: raise the limit, retry, then fail with a clear error. Never retry a refusal.","From the box, import the tool: from openai import OpenAI. Package small, class in capitals.","Where I went wrong: > instead of >= rejected exactly 3 years; import lines back to front; usage is on response, not inside choices."]},
+ {n:"Ep 07",t:"Prompt engineering",next:true,lines:["Clear instructions, examples (few-shot), delimiters, step by step."]}
 ];
 document.getElementById("eps").innerHTML=EPS.map(e=>`<div class="ep${e.next?" next":""}"><h3>${esc(e.n)}<small>${esc(e.t)}</small></h3><ul>${e.lines.map(l=>`<li>${l}</li>`).join("")}</ul></div>`).join("");
 
@@ -225,7 +242,13 @@ const QA=[
  ["Ep 06","Why make a field optional in an LLM output class?","So the model can say 'not found' instead of making up a value. In my test a required int came back as 0 every time; the optional one came back as None."],
  ["Ep 06","How do you extract repeating data, like jobs in a resume?","One class for a single item, and a list of that class in the parent: experiences: list[Experience]."],
  ["Ep 06","What is the difference between JSON and a Python object?","JSON is text for sending and storing. A Python object lives in my program's memory, with fields I can use directly. Pydantic converts both ways."],
- ["Ep 06","How do you read a Python traceback?","Bottom line for what went wrong, the lowest line from my own file for where, then trace the bad value back to where it was made."]
+ ["Ep 06","How do you read a Python traceback?","Bottom line for what went wrong, the lowest line from my own file for where, then trace the bad value back to where it was made."],
+ ["Ep 06", "Why ask an LLM for reasons along with a score?", "The score is the model's judgement, not a measurement, and it can change between runs. Reasons let a person check it."],
+ ["Ep 06", "Why check the years of experience in code and not with the LLM?", "It has one exact answer. Code gets it right every time, I can test it, and it saves a call."],
+ ["Ep 06", "What do you do when an LLM reply is cut off?", "Detect it, never save it, retry with a higher limit, then fail with a clear error. With .create() I check finish_reason; with .parse() the SDK raises an error and I catch it."],
+ ["Ep 06", "Why not retry a refusal with a bigger token limit?", "More room doesn't change the model's decision, and I'd pay again."],
+ ["Ep 06", "What does if __name__ == '__main__': do?", "Importing a file runs its top-level code. This keeps some code for when the file is run directly, so others can import its functions safely."],
+ ["Ep 06", "Why send every LLM call through one function?", "The model name, limits, retries and errors are handled once, so a change is made in one place."]
 ];
 const qa=document.getElementById("qa");
 qa.innerHTML=QA.map(([e,q,a])=>`<details><summary>${esc(q)} <span class="ep-tag">${esc(e)}</span></summary><p>${esc(a)}</p></details>`).join("");
