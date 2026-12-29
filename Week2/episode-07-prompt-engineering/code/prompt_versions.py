@@ -58,6 +58,15 @@ The speaker is broken, please take it back and refund me. -> technical, return
   "Sorry, I can only help with laptop and mobile orders."
 """
 
+# V4: V3 plus the learner's fix for order questions (ask for the order number).
+V4 = V3.replace("# Fallback\n", """# Fallback
+- Asking about an order or a delivery date: reply exactly
+  "Please share your order number so we can check."
+""").replace("\n\n# Fallback", """
+When will my phone be delivered? -> Please share your order number so we can check.
+
+# Fallback""")
+
 # ---- Setup: nothing to write below this line ----
 
 from concurrent.futures import ThreadPoolExecutor
@@ -78,6 +87,7 @@ MESSAGES = [
     "The screen is cracked and I want my money back.",
     "I am not happy with my laptop.",
     "My laptop is slow. Also, you charged me twice.",
+    "Where is my order? It was due yesterday.",
 ]
 RUNS = 3  # ask 3 times, to see if the answer is stable
     
@@ -96,7 +106,7 @@ def ask(system_prompt: str, message: str) -> str:
 
 
 if __name__ == "__main__":
-    versions = {"V2": V2, "V3": V3}  # V1 taken out: we have seen it
+    versions = {"V3": V3, "V4": V4}  # V1 and V2 taken out: we have seen them
     jobs = [(name, m) for m in MESSAGES for name, p in versions.items() if p.strip() for _ in range(RUNS)]
     with ThreadPoolExecutor(max_workers=5) as pool:
         answers = list(pool.map(lambda job: ask(versions[job[0]], job[1]), jobs))
