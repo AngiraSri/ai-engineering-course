@@ -16,7 +16,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 | | |
 |---|---|
 | **Episodes completed** | 6 |
-| **Current episode** | Next: Episode 07, prompt engineering (plan session 7). Warm-up first: import lines + `load_dotenv()`, then the retry loop with fewer blanks. Use `gpt-6-luna`: `gpt-4o-mini` shuts down 2027-01-14 |
+| **Current episode** | 🔄 Episode 07, prompt engineering (plan session 7), started 29 Dec 2026. Resume from the top of [assessment](Week2/episode-07-prompt-engineering/assessment.md). Use `gpt-6-luna`: `gpt-4o-mini` shuts down 2027-01-14 |
 | **Course length** | 8 weeks, ~40–45 episodes |
 | **Started** | 2026-08-01 |
 
