@@ -16,7 +16,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 | | |
 |---|---|
 | **Episodes completed** | 7 |
-| **Current episode** | Next: plan session 8, reading on prompt caching. Ep 07 finished 30 Dec 2026. Use `gpt-6-luna`: `gpt-4o-mini` shuts down 2027-01-14 |
+| **Current episode** | Next: plan session 9, Ep 09 prompt chaining (Ep 08 comes at session 13). Prompt caching finished 30 Dec 2026. Use `gpt-6-luna`: `gpt-4o-mini` shuts down 2027-01-14 |
 | **Course length** | 8 weeks, ~40–45 episodes |
 | **Started** | 2026-08-01 |
 
@@ -34,7 +34,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 | **Interview-ready** | Show one complete project and answer the Q&A sheet aloud without notes | Month 6 | ⬜ |
 
 **Can do now:** a typed call with `.parse()`, nested classes, optional fields, reading a traceback, chaining three calls into a small app; the basic call from a blank page with a few hints.
-**Not yet:** that call without hints; the retry loop from memory (30 Dec: imports and 6 blanks, one slip); nested types such as `list[Literal[...]]` without help.
+**Not yet:** that call without hints; the retry loop from memory (30 Dec: from a plan in words, about 6 slips, runs after hints); building the chat history; nested types such as `list[Literal[...]]` without help.
 
 ---
 
@@ -61,6 +61,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 | Ep | Title | Status | Tier | Confidence | Notes | Assessment |
 |---|---|---|---|---|---|---|
 | 07 | Prompt engineering | ✅ | 1 | 3 | [notes](Week2/episode-07-prompt-engineering/notes.md) | [assessment](Week2/episode-07-prompt-engineering/assessment.md) |
+| — | Reading: prompt caching (plan session 8) | ✅ | 1 | 3–3.5 | [notes](Week2/session-08-prompt-caching/notes.md) | [assessment](Week2/session-08-prompt-caching/assessment.md) |
 
 ---
 

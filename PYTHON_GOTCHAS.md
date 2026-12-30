@@ -135,6 +135,11 @@ and only when that line runs. After changing a function, search for every place 
 `list["billing", "return"]` fails with "Forward reference must be an expression". Exact values need `Literal`:
 `list[Literal["billing", "return"]]`.
 
+### Comma or `+` when building a list **[hit]**
+
+A comma puts one item in; `+` joins two lists. `[system, history, user]` puts a list inside a list. `[system] + history + [user]`
+gives one flat list. Every item in `messages` must be an object: `+ [now]` added plain text and the API answered 400.
+
 ---
 
 ## Project and environment

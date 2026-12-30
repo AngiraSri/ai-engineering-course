@@ -297,3 +297,34 @@ The value is always one of my allowed ones. It can still be the wrong one, so I 
 
 **Q: Does 'You are a world-class genius engineer' improve a prompt?**
 Praise doesn't add information. I name the job, its responsibility and what to check, such as: review this code for bugs and security, and give the line for each problem.
+
+---
+
+## Session 8 — Prompt caching
+
+**Remember**
+- **Stable first, changing last.** One early change and everything after it is read again.
+- **Same tokens, lower price.** Cached input costs about a tenth; the context window is just as full.
+- **The cache saves money, not memory.** The app's history is the memory.
+- **Comma = one item in. `+` = join two lists.**
+
+**Q: What is prompt caching?**
+The provider keeps the already-processed start of a prompt, so repeated calls are cheaper and faster. The answer is still generated fresh each time.
+
+**Q: Does caching reduce the number of tokens?**
+No. The count is the same, but cached tokens cost about a tenth. So it doesn't free the context window; for that I trim or summarise old messages.
+
+**Q: How do you order a prompt for caching?**
+Stable first, changing last: rules, customer details, chat so far, new question. The match runs from the first token and stops at the first difference.
+
+**Q: Your cache hit rate is zero. What do you check?**
+Whether something early in the prompt changes on each call, whether the prompt is long enough, and whether the cache has expired.
+
+**Q: If the cache expires, does the chatbot lose the conversation?**
+No. The app stores the history and sends it on every call. That call just costs more and may be slower.
+
+**Q: How do you build a multi-turn chat?**
+I keep a list of messages. After each call I add the user's question and the model's reply with the role assistant, then send the whole list on the next call.
+
+**Q: You send a list of messages. What does the model actually see?**
+One sequence of tokens. The provider joins the messages in order and adds a marker for each role.

@@ -20,16 +20,18 @@ Kept here rather than scattered across entries — otherwise these get written d
 - [ ] **Truthiness** — `if not x` fires for `None`, `""`, `0`, `[]`, `{}`. Fine for the API-key check; a bug waiting to happen for anything numeric. *(Ep 02)*
 - [ ] **Finishing a fix, not just spotting the bug.** Ep 02: found 5/5 bugs, then shipped a fix containing 3 new ones — including omitting the very validation just identified as missing. *(The Ep 01 "errors of omission" pattern, moved from spotting to finishing.)*
 - [ ] **Hosted vs local model trade-offs** — cost per call, data privacy, network dependency, version drift. *(Ep 01 Q4 — will matter directly at the Week 8 deployment lectures.)*
-- [ ] **Habit, not content: answer every part of a multi-part question.** Three misses in Ep 01 were completeness, not comprehension. *(Applies to code review generally — errors of omission are harder to spot than errors of commission.)* **Ep 03: again** (temperature Q3, "what would you change" unanswered). Three episodes running. Count the question marks before answering.
+- [ ] **Habit, not content: answer every part of a multi-part question.** Three misses in Ep 01 were completeness, not comprehension. *(Applies to code review generally — errors of omission are harder to spot than errors of commission.)* **Ep 03: again** (temperature Q3, "what would you change" unanswered). Three episodes running. Count the question marks before answering. **30 Dec:** missed the "why" once, then answered every part for the rest of the session.
 - [ ] **Write the core LLM call from memory.** Ep 03: `ask()` was copied; from memory it had a name typo, a wrong indent and a made-up model name. Redo at the start of the next session, error-free. *(Ep 03)* **Ep 04:** structure right, first try; still needed hints for the fields. Blank page next session. **28 Dec:** whole structure right from a blank page; wrong import order, `load_dotenv()` not called, `usage` in the wrong place. Runs after hints. Repeat in the warm-up.
 - [ ] **Which object holds what** in the response (`message.content`, `finish_reason`, `usage`). Practise by writing it, not by memorising. *(Ep 04)* **24 Dec:** hints needed in the warm-up, no hints an hour later. **28 Dec:** `content` and `finish_reason` right, `usage` wrong: it is on `response`, not in `choices`.
 - [ ] **Joining Ep 01–05 into one picture, and remembering it.** Learner's worry on 24 Dec. Start each session with a 2-minute recall that includes one older episode; do the Week 1 review. *(Ep 05)* **28 Dec:** review done, 4 of 7 fully right and 3 mostly.
-- [ ] **Imports:** `from package import thing`. *(28 Dec)*
-- [ ] **Retry loop with `try / except`** from memory; done with 5 blanks on 28 Dec. *(Ep 06)* **30 Dec:** imports and 6 blanks in 5 minutes, one slip (`.content` instead of `.parsed`). Next: fewer hints.
+- [x] ~~**Imports:** `from package import thing`.~~ *(28 Dec → 30 Dec: all right from memory, twice.)*
+- [ ] **Retry loop with `try / except`** from memory; done with 5 blanks on 28 Dec. *(Ep 06)* **30 Dec:** imports and 6 blanks in 5 minutes, one slip (`.content` instead of `.parsed`). Next: fewer hints. **30 Dec, second time:** no blanks, only the plan in words; structure and imports right, about 6 slips, runs after hints.
 - [ ] **`.parse()` is not the Responses API.** `.parse()` raises an error on a cut-off; the Responses API returns `status: "incomplete"`. Mixed up in the mock interview. *(30 Dec)*
 - [ ] **Say the term:** context window, regression test set, backoff. Knew the first two ideas, didn't name the second. *(30 Dec)*
+- [ ] **Building the chat history:** add question and reply (`role: "assistant"`) after each call. Can explain it; hasn't written it. Practise before agents. *(Session 8)*
+- [ ] **Joining lists:** comma = one item in, `+` = join two lists; every item in `messages` is an object. *(Session 8)*
 - [ ] **Type against value.** `categories: list[str]` is the type; `Ticket(categories=["billing"])` makes an object with the value. *(Ep 07)*
-- [ ] **Saying it in one line.** Knows the concept, wants the short version ready. Ask for one-line answers in every recall. *(28 Dec)*
+- [ ] **Saying it in one line.** Knows the concept, wants the short version ready. Ask for one-line answers in every recall. *(28 Dec)* **30 Dec:** point first in nearly every answer after the mock.
 - [ ] **Use the parameter, not the global.** `PROMPT` in Ep 04, `COMMENT` on 24 Dec. No error, just wrong once the two differ.
 - [ ] **JSON vs Python object.** JSON is text to send or print; the object is what the code works with. *(Ep 06, learner's question)* **28 Dec:** half right; the LLM sends JSON, Pydantic makes the object.
 - [ ] **Numbers as numbers.** Total years was `int`, then `str`; it needs `float`. *(Ep 06)*
@@ -222,3 +224,19 @@ Taken from the automatic voice record, so some words may be misheard.
 
 **Not asked:** temperature, choosing a model, invented facts and knowledge cutoff, optional fields. For the next one.
 **Fix first:** the one-line answer before the explanation; the exact term.
+
+---
+
+### Plan session 8 — Prompt caching
+**Date:** 2026-12-30 (second session of the day) · **Confidence:** 3–3.5 · **Assessment:** [Tier 1](Week2/session-08-prompt-caching/assessment.md)
+
+**Most useful thing I learned** (shortened):
+> The whole picture of how the conversation with the LLM works. The roles act as markers, the tokenizer converts the text into numbers, the model reads them and produces the response in numbers, and it's converted back to text. Caching makes the response faster and cheaper, but the context window doesn't get shorter; for that we summarise or trim old messages. Cache is not a memory: the memory is stored somewhere else and gets sent with the next message.
+
+**Hardest to grasp / still shaky on:**
+> The coding. Keeping all this in my mind. I think we are progressing, but it still feels shaky that I have to keep revising all the points I've understood.
+
+**Tutor note on this entry:**
+Fair rating. The learner stopped the lesson five times to ask, and each question fixed something real: who does the caching, why it
+is cheaper, how `+` joins lists, how the chain of messages is built, where a chat is stored. The one-go recap was correct. One
+wording fix: `+` joined **lists** today, not strings. "Point first" is visibly better than in the mock interview the same day.
