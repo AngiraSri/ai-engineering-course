@@ -16,7 +16,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 | | |
 |---|---|
 | **Episodes completed** | 7 |
-| **Current episode** | Next: plan session 9, Ep 09 prompt chaining (Ep 08 comes at session 13). Prompt caching finished 30 Dec 2026. Use `gpt-6-luna`: `gpt-4o-mini` shuts down 2027-01-14 |
+| **Current episode** | 🔄 Plan session 9, Ep 09 prompt chaining: ideas 1–3 done, code and quiz left (Ep 08 comes at session 13). Prompt caching finished 30 Dec 2026. Use `gpt-6-luna`: `gpt-4o-mini` shuts down 2027-01-14 |
 | **Course length** | 8 weeks, ~40–45 episodes |
 | **Started** | 2026-08-01 |
 
@@ -62,6 +62,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 |---|---|---|---|---|---|---|
 | 07 | Prompt engineering | ✅ | 1 | 3 | [notes](Week2/episode-07-prompt-engineering/notes.md) | [assessment](Week2/episode-07-prompt-engineering/assessment.md) |
 | — | Reading: prompt caching (plan session 8) | ✅ | 1 | 3–3.5 | [notes](Week2/session-08-prompt-caching/notes.md) | [assessment](Week2/session-08-prompt-caching/assessment.md) |
+| 09 | Prompt chaining (plan session 9) | 🔄 | 1 | — | [source notes](Week2/episode-09-prompt-chaining/source-notes.md) | [resume here](Week2/episode-09-prompt-chaining/assessment.md) |
 
 ---
 
