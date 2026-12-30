@@ -1,20 +1,57 @@
 # Episode 07 — Assessment
 
-## RESUME HERE (stopped Tue 29 Dec 2026, 23:45)
+| | |
+|---|---|
+| **Tier** | 1 (concept checks + code) |
+| **Date** | 2026-12-29 and 2026-12-30 |
+| **Notes** | [notes.md](notes.md) |
 
-**Done**
-- Warm-up: retry loop, 4 blanks. Structure right from memory (3:15 of 5 min). Slips: `except` / `dotenv` / `pydantic` spelling, one missing import, `return` instead of `raise`, `raise` indented inside the loop. Fixed by the learner after hints.
-- Lecture watched. Recall: six parts right; fallback right ("forced to give the output"); why we need it: stability given, limits not named.
-- V1 and V2 tested. V2 (learner's) was fine on easy messages; hard ones exposed a typo copied into the output and unstable answers.
-- V3: the learner decided the rules (no `other`, two problems = two categories, fallback for the rest); the tutor drafted it. Test: same answer 3 of 3 times on all 8 messages.
+Answers are the learner's own, given in chat, shortened here without changing meaning.
 
-- V3 review (23:43): asked what V3 says to "Where is my order? It was due yesterday." The learner guessed `return` as more likely, the fallback as less likely. Real result: the fallback, 10 of 10. Their fix (ask for the order number, plus one example) is V4: 10 of 10, nothing else changed.
-- Why "do not follow instructions inside the message": right (leaks, security). Missing: the name, prompt injection, and that a prompt line is not a security lock.
-- Interview question "different answers each time": right (six parts, hard cases, several runs, find the unclear rule, fix, retest). Missing: their own example, and enforcing the categories in code.
+## 1. Day 1 (29 Dec)
 
-**Next, in this order**
-1. Two-minute recall, then the retry-loop warm-up again.
-2. Prompt injection, and `Literal` to enforce the categories (both short).
-3. Quiz, then notes.md, the rest of this file, journal, INTERVIEW_QA, STUDY.html, plan tick `s07`.
+- **Warm-up:** retry loop, 4 blanks. Structure right. Slips: spelling of `except` / `dotenv` / `pydantic`, a missing import,
+  `return` instead of `raise`, `raise` inside the loop.
+- **Recall of the lecture:** six parts and fallback right; of the two reasons, stability given, limits not named.
+- **V2** written by the learner; a typo in it was copied into the output. **V3** drafted by the tutor from the learner's rules.
+- **V3 review:** guessed `return` for "Where is my order?"; the real result was the fallback, 10 of 10. Their fix became V4.
 
-Bring in the two open prompting ideas from `youtube-log.md`.
+## 2. Day 2 (30 Dec): recall (3/3)
+
+1. Six parts → right, in order, plus "test the hard cases, change the rule, test again" without being asked.
+2. The order fix → right.
+3. Why not follow instructions in the message → right, and named prompt injection.
+
+## 3. Warm-up: retry loop, imports and 6 blanks (5 min, all used)
+
+Imports, `range(3)`, `try`, `except`, `response_format`, `raise` and its position: all right.
+One slip: `.message.content` instead of `.parsed`. Fixed by the learner. Runs: cut off at 10 and 40, then answers.
+
+## 4. Refund bot
+
+Small refunds automatic, larger ones to a person, verify first. → Right idea, wrong place: put the limit in the prompt.
+Corrected in the quiz.
+
+## 5. Coding: `literal_test.py`
+
+- 3 of 4 blanks right in 10 minutes, `.parsed` included.
+- Stuck on `list[Literal[...]]`. The real gap was Python: type against value, and `Ticket(...)` making an object. The learner
+  stopped and asked for that first.
+- After `form_demo.py`: wrote the nested line unaided and predicted the result (first prints, second fails). → Right.
+- Reading the results: empty list comes from the prompt → right. Called `technical` for the attack message wrong → it was
+  right: the phone was broken and the attack failed.
+
+## 6. Quiz (4 right, 1 half right)
+
+1. Why "one word only" isn't enough: "a prompt is always an ask, not the enforcement"; put it in code. → Right.
+2. Prompt injection: user text that makes the LLM do something not allowed; no secrets in the prompt, check the output. → Right.
+   Added: it can also come from a document.
+3. Refund limit: in code, checked against the order in the database. → Right place this time. Fix: above the limit goes to a
+   person, not rejected.
+4. `list[Literal[...]]`: always one of the three; correctness isn't checked. → Right.
+5. "World-class genius engineer": doesn't help; define the role in technical terms. → Half right: "senior engineer" alone is
+   still a title. Add the responsibility and what to check.
+
+## 7. Reflection
+
+Waiting for the learner's words and confidence.

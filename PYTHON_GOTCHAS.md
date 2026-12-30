@@ -125,6 +125,16 @@ Importing `load_dotenv` isn't enough: call it with `load_dotenv()`, before `Open
 `match_resume` started returning the parsed object, but the caller still added `.choices[0].message.parsed`: `AttributeError`,
 and only when that line runs. After changing a function, search for every place that calls it.
 
+### `:` is the type, `=` is the value **[hit — Ep 07]**
+
+`categories: list[str]` in a class says what kind of thing goes there. The value comes later, when an object is made:
+`Ticket(categories=["billing"])`. A class name followed by `( )` makes an object; there is no `new`.
+
+### Quoted words inside a type are read as type names **[hit — Ep 07]**
+
+`list["billing", "return"]` fails with "Forward reference must be an expression". Exact values need `Literal`:
+`list[Literal["billing", "return"]]`.
+
 ---
 
 ## Project and environment

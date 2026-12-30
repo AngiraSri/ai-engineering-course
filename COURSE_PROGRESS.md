@@ -15,8 +15,8 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 
 | | |
 |---|---|
-| **Episodes completed** | 6 |
-| **Current episode** | 🔄 Episode 07, prompt engineering (plan session 7), started 29 Dec 2026. Resume from the top of [assessment](Week2/episode-07-prompt-engineering/assessment.md). Use `gpt-6-luna`: `gpt-4o-mini` shuts down 2027-01-14 |
+| **Episodes completed** | 7 |
+| **Current episode** | Next: plan session 8, reading on prompt caching. Ep 07 finished 30 Dec 2026. Use `gpt-6-luna`: `gpt-4o-mini` shuts down 2027-01-14 |
 | **Course length** | 8 weeks, ~40–45 episodes |
 | **Started** | 2026-08-01 |
 
@@ -34,7 +34,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 | **Interview-ready** | Show one complete project and answer the Q&A sheet aloud without notes | Month 6 | ⬜ |
 
 **Can do now:** a typed call with `.parse()`, nested classes, optional fields, reading a traceback, chaining three calls into a small app; the basic call from a blank page with a few hints.
-**Not yet:** that call without hints; the retry loop from memory (done with 5 blanks on 28 Dec).
+**Not yet:** that call without hints; the retry loop from memory (30 Dec: imports and 6 blanks, one slip); nested types such as `list[Literal[...]]` without help.
 
 ---
 
@@ -56,6 +56,14 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 
 ---
 
+## Week 2 — LLM fundamentals (continued)
+
+| Ep | Title | Status | Tier | Confidence | Notes | Assessment |
+|---|---|---|---|---|---|---|
+| 07 | Prompt engineering | ✅ | 1 | not rated yet | [notes](Week2/episode-07-prompt-engineering/notes.md) | [assessment](Week2/episode-07-prompt-engineering/assessment.md) |
+
+---
+
 ## Course roadmap
 
 The eight themes below come from the Episode 01 overview. Episode-level detail is filled in as each lecture is provided — the course has not published a full episode list up front.
@@ -63,7 +71,7 @@ The eight themes below come from the Episode 01 overview. Episode-level detail i
 | Week | Theme | Status |
 |---|---|---|
 | 1 | Setup & LLM fundamentals | ✅ |
-| 2 | LLM fundamentals (continued) | ⬜ |
+| 2 | LLM fundamentals (continued) | 🔄 |
 | 3 | RAG & document Q&A | ⬜ |
 | 4 | AI agents & autonomous research agents | ⬜ |
 | 5 | LangGraph (agent orchestration) | ⬜ |

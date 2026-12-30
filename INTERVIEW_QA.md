@@ -269,3 +269,31 @@ functions safely.
 
 **Q: Why send every LLM call through one function?**
 The model name, limits, retries and errors are handled once, so a change is made in one place.
+
+---
+
+## Episode 07 — Prompt engineering
+
+**Remember**
+- **A prompt is an ask, not an enforcement.** What must hold goes in code.
+- **Six parts: RTCOEF.** Role, task, constraints, output format, examples, fallback. Then test the hard cases.
+- **Prompt injection:** text from a user or a document that changes what the model does. A prompt line is not a lock.
+- **Literal promises a valid answer, not a correct one.**
+
+**Q: How do you write a good prompt?**
+Six parts: role, task, constraints, output format, examples and fallback. Then I run hard cases several times, find the unclear rule, fix it and test everything again.
+
+**Q: The prompt says 'reply with one word only'. Is that enough for code?**
+No. A prompt is an ask, not an enforcement. I use Literal in the output class, so the API only allows the values my code expects.
+
+**Q: What is prompt injection, and how do you defend against it?**
+Text from a user or a document that changes what the model does. A prompt line lowers the risk but isn't a lock: no secrets in the prompt, limited access, output checked in code, and a person for risky actions.
+
+**Q: A bot can issue refunds. Where does the limit go?**
+In code. The model only asks for the refund; code checks the order in the database, caps the amount and the total, and sends larger ones to a person.
+
+**Q: What does Literal guarantee, and what doesn't it?**
+The value is always one of my allowed ones. It can still be the wrong one, so I test correctness on hard examples.
+
+**Q: Does 'You are a world-class genius engineer' improve a prompt?**
+Praise doesn't add information. I name the job, its responsibility and what to check, such as: review this code for bugs and security, and give the line for each problem.
