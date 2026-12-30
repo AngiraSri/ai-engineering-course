@@ -26,6 +26,8 @@ Kept here rather than scattered across entries — otherwise these get written d
 - [ ] **Joining Ep 01–05 into one picture, and remembering it.** Learner's worry on 24 Dec. Start each session with a 2-minute recall that includes one older episode; do the Week 1 review. *(Ep 05)* **28 Dec:** review done, 4 of 7 fully right and 3 mostly.
 - [ ] **Imports:** `from package import thing`. *(28 Dec)*
 - [ ] **Retry loop with `try / except`** from memory; done with 5 blanks on 28 Dec. *(Ep 06)* **30 Dec:** imports and 6 blanks in 5 minutes, one slip (`.content` instead of `.parsed`). Next: fewer hints.
+- [ ] **`.parse()` is not the Responses API.** `.parse()` raises an error on a cut-off; the Responses API returns `status: "incomplete"`. Mixed up in the mock interview. *(30 Dec)*
+- [ ] **Say the term:** context window, regression test set, backoff. Knew the first two ideas, didn't name the second. *(30 Dec)*
 - [ ] **Type against value.** `categories: list[str]` is the type; `Ticket(categories=["billing"])` makes an object with the value. *(Ep 07)*
 - [ ] **Saying it in one line.** Knows the concept, wants the short version ready. Ask for one-line answers in every recall. *(28 Dec)*
 - [ ] **Use the parameter, not the global.** `PROMPT` in Ep 04, `COMMENT` on 24 Dec. No error, just wrong once the two differ.
@@ -199,3 +201,24 @@ written by the tutor. "The system message is an ask, it doesn't enforce anything
 A 3 is fair as an average: concepts nearer 4, Python nearer 2.5. The refund limit went into the prompt in the morning and into
 code by the quiz. When the nested type didn't make sense, the learner stopped and asked for the step below it, then wrote the
 line unaided and predicted the result.
+
+---
+
+### Mock interview 1 — Ep 01 to 07, concepts only
+**Date:** 2026-12-30, by voice, 8 questions and 2 follow-ups · **Tutor's rating:** concepts 3.5, clarity 3
+
+Taken from the automatic voice record, so some words may be misheard.
+
+| Question | Result | Missing |
+|---|---|---|
+| What is a token, why does it matter | Half right | Limits: context window and the output cap. Said "mainly for the billing only" |
+| Why structured output | Right | `.parse()` makes the API enforce the schema |
+| Cut-off or failed call | Mostly right | Mixed `.parse()` with the Responses API; waiting between retries for rate limits |
+| System against user message | Right | The split is not a security wall |
+| How a chatbot remembers; long chats | Right, best answer | Trimming old messages |
+| Secret code in the system prompt | Right | |
+| Is the new prompt really better | Mostly right | A fixed test set, several runs each; the term regression test |
+| Only three tags allowed | Right | `Literal` works with `.parse()` |
+
+**Not asked:** temperature, choosing a model, invented facts and knowledge cutoff, optional fields. For the next one.
+**Fix first:** the one-line answer before the explanation; the exact term.
