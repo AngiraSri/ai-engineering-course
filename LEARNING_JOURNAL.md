@@ -25,7 +25,8 @@ Kept here rather than scattered across entries — otherwise these get written d
 - [ ] **Which object holds what** in the response (`message.content`, `finish_reason`, `usage`). Practise by writing it, not by memorising. *(Ep 04)* **24 Dec:** hints needed in the warm-up, no hints an hour later. **28 Dec:** `content` and `finish_reason` right, `usage` wrong: it is on `response`, not in `choices`.
 - [ ] **Joining Ep 01–05 into one picture, and remembering it.** Learner's worry on 24 Dec. Start each session with a 2-minute recall that includes one older episode; do the Week 1 review. *(Ep 05)* **28 Dec:** review done, 4 of 7 fully right and 3 mostly.
 - [ ] **Imports:** `from package import thing`. *(28 Dec)*
-- [ ] **Retry loop with `try / except`** from memory; done with 5 blanks on 28 Dec. *(Ep 06)*
+- [ ] **Retry loop with `try / except`** from memory; done with 5 blanks on 28 Dec. *(Ep 06)* **30 Dec:** imports and 6 blanks in 5 minutes, one slip (`.content` instead of `.parsed`). Next: fewer hints.
+- [ ] **Type against value.** `categories: list[str]` is the type; `Ticket(categories=["billing"])` makes an object with the value. *(Ep 07)*
 - [ ] **Saying it in one line.** Knows the concept, wants the short version ready. Ask for one-line answers in every recall. *(28 Dec)*
 - [ ] **Use the parameter, not the global.** `PROMPT` in Ep 04, `COMMENT` on 24 Dec. No error, just wrong once the two differ.
 - [ ] **JSON vs Python object.** JSON is text to send or print; the object is what the code works with. *(Ep 06, learner's question)* **28 Dec:** half right; the LLM sends JSON, Pydantic makes the object.
@@ -182,3 +183,19 @@ is the habit that builds the confidence.
 3 and 3 are fair: concepts nearer 4, code nearer 2.5. The learner asked whether to stop writing code, then saw that concepts
 alone won't pass an interview. Agreed: a short list of patterns from memory, a 5-minute warm-up each session, and the rest
 written by the tutor. "The system message is an ask, it doesn't enforce anything" is the learner's own line.
+
+---
+
+### Episode 07 — Prompt engineering
+**Date:** 2026-12-29 and 2026-12-30 · **Confidence:** 3 · **Assessment:** [Tier 1](Week2/episode-07-prompt-engineering/assessment.md)
+
+**Most useful thing I learned:**
+> A prompt is an ask, not the enforcement. The six points that should be in the prompt: role, task, constraint, output format, example, fallback; then test the hard cases, update the rule and retest. Prompt injection is a line fed to the model so that it does something which is not expected; to stop this, we should enforce the rule in the code. Literal promises the valid answer, not the correct one.
+
+**Hardest to grasp / still shaky on:**
+> Not answered in the reflection. Said during the session, about `Ticket(categories=[...])`: "I think my Python concepts are very weak."
+
+**Tutor note on this entry:**
+A 3 is fair as an average: concepts nearer 4, Python nearer 2.5. The refund limit went into the prompt in the morning and into
+code by the quiz. When the nested type didn't make sense, the learner stopped and asked for the step below it, then wrote the
+line unaided and predicted the result.

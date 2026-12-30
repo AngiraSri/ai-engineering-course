@@ -54,4 +54,12 @@ Corrected in the quiz.
 
 ## 7. Reflection
 
-Waiting for the learner's words and confidence.
+Learner's words, shortened.
+
+**Most useful:**
+> A prompt is an ask, not the enforcement. The six points that should be in the prompt: role, task, constraint, output format, example, fallback; then test the hard cases, update the rule and retest. Prompt injection is a line fed to the model so that it does something which is not expected; to stop this, we should enforce the rule in the code. Literal promises the valid answer, not the correct one.
+
+**Shaky:**
+> Not answered in the reflection. Said during the session, about `Ticket(categories=[...])`: "I think my Python concepts are very weak."
+
+**Confidence (1–5):** 3

@@ -60,7 +60,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 
 | Ep | Title | Status | Tier | Confidence | Notes | Assessment |
 |---|---|---|---|---|---|---|
-| 07 | Prompt engineering | ✅ | 1 | not rated yet | [notes](Week2/episode-07-prompt-engineering/notes.md) | [assessment](Week2/episode-07-prompt-engineering/assessment.md) |
+| 07 | Prompt engineering | ✅ | 1 | 3 | [notes](Week2/episode-07-prompt-engineering/notes.md) | [assessment](Week2/episode-07-prompt-engineering/assessment.md) |
 
 ---
 
@@ -90,6 +90,7 @@ See the [rolling revisit list](LEARNING_JOURNAL.md#revisit-list) for specific to
 |---|---|---|---|
 | 03 | Writing the core LLM call from memory (concepts ~4, code ~3) | 3–4 | 🔄 Ep 04: structure right, fields needed hints |
 | 04 | Core call plus text, finish reason and usage from a blank page | 3–3.5 | 🔄 24 Dec: hints needed in the warm-up, then all fields right unaided in `compare_models.py`. 28 Dec: blank page, structure right, 6 slips, runs after hints |
+| 07 | Nested types (`list[Literal[...]]`); type against value; making an object from a class | 3 | ⬜ in the warm-ups |
 | 06 | JSON vs Python object; retry loop with `try / except`; import lines | 3 | ⬜ in the warm-ups |
 
 ---
