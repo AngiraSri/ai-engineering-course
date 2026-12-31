@@ -126,6 +126,26 @@ details .ep-tag{font-size:13px;color:var(--mute);font-weight:400}
     </svg>
     <figcaption>The red loop is the whole of Ep 02: each reply is appended to the app's history and the full list goes back next call. System (Ep 03) goes first and sets the rules; temperature sets how varied the answer is, not how true. max_tokens (Ep 04) caps only the reply; finish_reason says if it was cut off, and usage is the bill, including a reasoning model's hidden thinking. With a schema (Ep 05) the reply comes back as JSON, and Pydantic checks its shape before the code uses it. If it was cut off, the app raises the limit and tries again, then fails with a clear error (Ep 06). The system prompt has six parts, but it is an ask: Literal and checks in code are the lock (Ep 07). When the list starts the same way as last time, that part is read from the provider's cache at about a tenth of the price (session 8).</figcaption>
   </figure>
+  <figure>
+    <svg viewBox="0 0 900 190" role="img" aria-label="A chain: email, extract, gate, write reply. An invalid order number goes to the customer, a retry or a human.">
+      <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+        <text x="16" y="22" font-weight="600" font-size="15">Several calls in a row: a chain · Ep 09</text>
+        <rect x="16" y="42" width="150" height="54" fill="var(--bg)" stroke="currentColor"/><text x="91" y="65" text-anchor="middle" font-weight="600">Email</text><text x="91" y="84" text-anchor="middle" font-size="12" fill="var(--mute)">the input</text>
+        <line x1="166" y1="69" x2="226" y2="69" stroke="currentColor" stroke-width="1.5" marker-end="url(#a)"/>
+        <rect x="232" y="42" width="170" height="54" fill="var(--bg)" stroke="currentColor"/><text x="317" y="65" text-anchor="middle" font-weight="600">extract</text><text x="317" y="84" text-anchor="middle" font-size="12" fill="var(--mute)">LLM call 1</text>
+        <line x1="402" y1="69" x2="462" y2="69" stroke="currentColor" stroke-width="1.5" marker-end="url(#a)"/>
+        <rect x="468" y="42" width="170" height="54" fill="var(--bg)" stroke="var(--red)" stroke-width="2"/><text x="553" y="65" text-anchor="middle" font-weight="600">Gate: 8 digits?</text><text x="553" y="84" text-anchor="middle" font-size="12" fill="var(--mute)">a fact, so Python</text>
+        <line x1="638" y1="69" x2="708" y2="69" stroke="currentColor" stroke-width="1.5" marker-end="url(#a)"/>
+        <text x="672" y="60" text-anchor="middle" font-size="12">yes</text>
+        <rect x="714" y="42" width="170" height="54" fill="var(--bg)" stroke="currentColor"/><text x="799" y="65" text-anchor="middle" font-weight="600">write_reply</text><text x="799" y="84" text-anchor="middle" font-size="12" fill="var(--mute)">LLM call 2</text>
+        <line x1="553" y1="96" x2="553" y2="132" stroke="currentColor" stroke-width="1.5" marker-end="url(#a)"/>
+        <text x="562" y="118" font-size="12">no</text>
+        <text x="553" y="152" text-anchor="middle">Not in the email: ask the customer</text>
+        <text x="553" y="174" text-anchor="middle">There, but the LLM missed it: extract once more, then a human</text>
+      </g>
+    </svg>
+    <figcaption>Each box is one call like the one above; its output feeds the next (Ep 09). The gate stops a bad value before it moves on. You fixed the order in code, so this is a chain; in an agent the model picks the next step.</figcaption>
+  </figure>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -209,7 +229,8 @@ const EPS=[
  {n:"Ep 06",t:"Mini project, second half",lines:["<span class='big'>Exact rules go in code; judgement goes to the LLM.</span>","The system message is an ask. It doesn't enforce anything.","Cut-off reply: raise the limit, retry, then fail with a clear error. Never retry a refusal.","From the box, import the tool: from openai import OpenAI. Package small, class in capitals.","Where I went wrong: > instead of >= rejected exactly 3 years; import lines back to front; usage is on response, not inside choices."]},
  {n:"Ep 07",t:"Prompt engineering",lines:["<span class='big'>A prompt is an ask, not an enforcement.</span> What must hold goes in code.", "Six parts: RTCOEF. Role, task, constraints, output format, examples, fallback. Then test the hard cases.", "Prompt injection: text from a user or a document that changes what the model does. A prompt line is not a lock.", "Literal promises a valid answer, not a correct one.", "Where I went wrong: .content instead of .parsed; list[...] without Literal; put the refund limit in the prompt at first."]},
  {n:"Session 8",t:"Prompt caching",lines:["<span class='big'>Stable first, changing last.</span> One early change and everything after it is read again.", "Same tokens, lower price: cached input costs about a tenth. The context window is just as full.", "The cache saves money, not memory. The app's history is the memory.", "No cache hits? Check: early change, too short, expired.", "Where I went wrong: thought caching lowers the token count; put the new question before the chat so far; added the time as plain text to the messages list."]},
- {n:"Ep 09",t:"Prompt chaining",next:true,lines:["Split one big task into steps, each a small call whose output feeds the next."]}
+ {n:"Ep 09",t:"Prompt chaining",lines:["<span class='big'>One job: one prompt. Several jobs that depend on each other: a chain.</span>", "Fact: Python gate. Quality: LLM gate.", "Before a retry, ask: can a retry fix this?", "In a chain the developer decides the steps; in an agent the model does.", "Where I went wrong: judged by the number of outputs, not jobs; ! instead of not; .create() where the typed .parse() was needed."]},
+ {n:"Ep 10",t:"Streaming",next:true,lines:["Send the answer to the user as it is written, so a long reply feels fast."]}
 ];
 document.getElementById("eps").innerHTML=EPS.map(e=>`<div class="ep${e.next?" next":""}"><h3>${esc(e.n)}<small>${esc(e.t)}</small></h3><ul>${e.lines.map(l=>`<li>${l}</li>`).join("")}</ul></div>`).join("");
 
@@ -269,7 +290,14 @@ const QA=[
  ["Session 8","Your cache hit rate is zero. What do you check?","Whether something early in the prompt changes on each call, whether the prompt is long enough, and whether the cache has expired."],
  ["Session 8","If the cache expires, does the chatbot lose the conversation?","No. The app stores the history and sends it on every call. That call just costs more and may be slower."],
  ["Session 8","How do you build a multi-turn chat?","I keep a list of messages. After each call I add the user's question and the model's reply with the role assistant, then send the whole list on the next call."],
- ["Session 8","You send a list of messages. What does the model actually see?","One sequence of tokens. The provider joins the messages in order and adds a marker for each role."]
+ ["Session 8","You send a list of messages. What does the model actually see?","One sequence of tokens. The provider joins the messages in order and adds a marker for each role."],
+ ["Ep 09","What is prompt chaining?","I split a big task into small LLM calls, one job each, and each output feeds the next. I can see every step, so I can find and fix the one that broke."],
+ ["Ep 09","When would you not use a chain?","When the prompt does one job. Each extra call adds cost and waiting time, and an early mistake is carried forward."],
+ ["Ep 09","A chain gives a bad final answer. How do you debug it?","I start at the last step and check its input. If the input is right, that step is the problem; if not, I go back one step and repeat."],
+ ["Ep 09","What is a gate, and when is it Python or an LLM?","A check between two steps. A fact, such as 8 digits, is checked in Python; quality, such as politeness, needs an LLM check."],
+ ["Ep 09","A step returns nothing. Do you retry?","Only if a retry can fix it. If the model missed the value, I retry once or twice, then hand over to a person. If it was never in the input, I ask the user."],
+ ["Ep 09","Chain or agent, how do you choose?","If I know the steps in advance, a chain: it's cheaper and easier to test. If the steps depend on what the model finds, an agent."],
+ ["Ep 09","In an agent, who runs the tools?","My code. The model only asks for a tool; the program runs it and sends the result back."]
 ];
 const qa=document.getElementById("qa");
 qa.innerHTML=QA.map(([e,q,a])=>`<details><summary>${esc(q)} <span class="ep-tag">${esc(e)}</span></summary><p>${esc(a)}</p></details>`).join("");

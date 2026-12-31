@@ -328,3 +328,34 @@ I keep a list of messages. After each call I add the user's question and the mod
 
 **Q: You send a list of messages. What does the model actually see?**
 One sequence of tokens. The provider joins the messages in order and adds a marker for each role.
+
+---
+
+## Episode 09 — Prompt chaining
+
+**Remember**
+- **One job: one prompt. Several jobs that depend on each other: a chain.**
+- **Fact: Python gate. Quality: LLM gate.**
+- **Before a retry, ask: can a retry fix this?**
+- **In a chain the developer decides the steps; in an agent the model does.**
+
+**Q: What is prompt chaining?**
+I split a big task into small LLM calls, one job each, and each output feeds the next. I can see every step, so I can find and fix the one that broke.
+
+**Q: When would you not use a chain?**
+When the prompt does one job. Each extra call adds cost and waiting time, and an early mistake is carried forward.
+
+**Q: A chain gives a bad final answer. How do you debug it?**
+I start at the last step and check its input. If the input is right, that step is the problem; if not, I go back one step and repeat.
+
+**Q: What is a gate, and when is it Python or an LLM?**
+A check between two steps. A fact, such as 8 digits, is checked in Python; quality, such as politeness, needs an LLM check.
+
+**Q: A step returns nothing. Do you retry?**
+Only if a retry can fix it. If the model missed the value, I retry once or twice, then hand over to a person. If it was never in the input, I ask the user.
+
+**Q: Chain or agent, how do you choose?**
+If I know the steps in advance, a chain: it's cheaper and easier to test. If the steps depend on what the model finds, an agent.
+
+**Q: In an agent, who runs the tools?**
+My code. The model only asks for a tool; the program runs it and sends the result back.

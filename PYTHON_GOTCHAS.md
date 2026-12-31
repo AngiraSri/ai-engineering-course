@@ -140,6 +140,14 @@ and only when that line runs. After changing a function, search for every place 
 A comma puts one item in; `+` joins two lists. `[system, history, user]` puts a list inside a list. `[system] + history + [user]`
 gives one flat list. Every item in `messages` must be an object: `+ [now]` added plain text and the API answered 400.
 
+### `not`, not `!`; and `!= 8`, not `is not 8` **[hit — Ep 09]**
+
+`!x.isdigit()` is a syntax error; write `not x.isdigit()`. `is` asks "the same object?", so values use `==` and `!=`. Keep `is` for `None`.
+
+### `raise` after `return` never runs **[hit — Ep 09]**
+
+In a retry loop, the "all tries failed" `raise` goes after the loop, at the same indent as `for`. The name is `RuntimeError`, small `t`.
+
 ---
 
 ## Project and environment

@@ -1,22 +1,10 @@
 # Episode 09 (plan session 9): Assessment
 
-> ## RESUME HERE (stopped Wed 30 Dec 2026, about 21:10)
-> The learner chose to stop: a third session in one day felt like a burden. No code written yet.
->
-> **Done:** Idea 1 (what a chain is, debugging it), Idea 2 (gains and costs, one prompt or a chain), Idea 3 (gates).
-> **Next, in this order:**
-> 1. Two-minute recall: what is a chain, when not to use one, Python gate or LLM gate.
-> 2. Re-ask the gate question with a new example (it was the weak answer, see below).
-> 3. Chain vs. ReAct: in a chain the developer decides the steps, in an agent the model does. Short: steps that can run in parallel.
-> 4. Code, 5-15 lines by the learner: a small chain with a Python gate, reusing the Ep 06 `.parse()` style. Files, data and prompts by the tutor.
-> 5. Quiz, reflection, then ask which order worked better (teach first or video first).
->
-> Teaching notes and the video parts worth watching: [source-notes.md](source-notes.md).
-
 | | |
 |---|---|
 | **Tier** | 1 (concept checks + code) |
-| **Date** | started 2026-12-30, not finished |
+| **Date** | 2026-12-30 (ideas 1-3) and 2026-12-31 |
+| **Notes** | [notes.md](notes.md) |
 
 Answers are the learner's own, given in chat, shortened here without changing meaning.
 
@@ -32,3 +20,43 @@ Answers are the learner's own, given in chat, shortened here without changing me
   "is the list empty?" is a fact, so Python catches it; "were clauses missed?" is judgement, so an LLM check fits there.
 - What next: retry once more, then stop; said they were not sure. → Right direction. Missing: the two meanings of an empty list (no risky
   clauses, or the step missed them).
+
+## 31 Dec: recall (2.5/3)
+
+1. Chain, and why it is easier to debug: check the last step's input, go back one step at a time. → Right.
+2. When not to use one: when there is a single output. → Half right: the number of different jobs decides, not the number of outputs.
+3. Order number is a fact, so Python; polite is quality, so LLM. → Right, the weak answer of 30 Dec is fixed. Retry, then a human.
+   One cause of a missing number named clearly, the other only hinted at.
+
+## Warm-up 4: retry loop from the goal only, no plan
+
+Two rounds of 5 minutes; does not run. Right: imports after one hint, client, `for` line, `except` body. Wrong at the end: `.create()` instead
+of the typed `.parse()`, `.message.response`, `raise` inside the loop after `return`, `RunTimeError`. Repeat next session.
+
+## Chain or agent
+
+Asked what the idea was meant to teach before answering; it was explained again from the start. Nightly call summaries: chain, the steps are
+fixed. → Right. Summary in own words: right. Added: gathering and saving are plain code; the model asks for a tool, our code runs it.
+
+## Coding challenge: `code/chain.py`
+
+First version (two empty functions) was too big a step; the learner stopped. Before that, `is_valid` was written unaided:
+
+```python
+if(order_number is None or len(order_number) is not 8 or  !order_number.isdigit()):
+    return False
+else:
+    return True
+```
+
+Logic fully right, `None` checked first. Two syntax slips: `!` for `not`, `is not 8` for `!= 8`. With those fixed it passes the same checks.
+Then the version with 6 blanks: 6/6, first try. Checked with three emails and both retry paths.
+
+## Quiz (4/4)
+
+1. Bad final answer: start at the input of the last step, go back until the input is right. → Right (one slip of the tongue, corrected by the rest).
+2. No number in the email: retry only if a retry can fix it; here it can't, so ask the customer. → Right.
+3. Chain or agent: steps predefined, chain; not known, agent with tools. → Right.
+4. "Split every prompt": no, only a prompt that does several jobs. → Right. Could add the cost: more calls, slower, errors carried forward.
+
+Point first: yes in 3 and 4; in 2 the point came halfway through.
