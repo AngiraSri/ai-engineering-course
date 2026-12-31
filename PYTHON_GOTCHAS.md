@@ -148,6 +148,14 @@ gives one flat list. Every item in `messages` must be an object: `+ [now]` added
 
 In a retry loop, the "all tries failed" `raise` goes after the loop, at the same indent as `for`. The name is `RuntimeError`, small `t`.
 
+### Looping over the wrong list gives no error **[hit — Ep 10]**
+
+`for chunk in pieces` with an empty `pieces` runs zero times, silently, so mistakes inside the loop stay hidden too. No output and no error: check what the loop goes over.
+
+### `stream` is a variable to loop over, not a response to open **[hit — Ep 10]**
+
+`stream.choices[0]` raises `AttributeError: 'Stream' object has no attribute 'choices'`. Each chunk has the `choices`: `chunk.choices[0].delta.content`.
+
 ---
 
 ## Project and environment

@@ -334,6 +334,7 @@ One sequence of tokens. The provider joins the messages in order and adds a mark
 ## Episode 09 — Prompt chaining
 
 **Remember**
+- **Picture: an assembly line.** Split the work, do one job, check it, pass it on.
 - **One job: one prompt. Several jobs that depend on each other: a chain.**
 - **Fact: Python gate. Quality: LLM gate.**
 - **Before a retry, ask: can a retry fix this?**
@@ -359,3 +360,31 @@ If I know the steps in advance, a chain: it's cheaper and easier to test. If the
 
 **Q: In an agent, who runs the tools?**
 My code. The model only asks for a tool; the program runs it and sends the result back.
+
+---
+
+## Episode 10 — Streaming
+
+**Remember**
+- **Loop over the stream, open the chunk, read the text, show it, save it.**
+- **Faster first token; same total time, same cost.**
+- **Stream only if a person is reading and nothing must be checked first.**
+- **No `done` message: the reply is incomplete.**
+
+**Q: What does streaming improve, and what stays the same?**
+The time to first token, which is what the user feels. The total time and the cost stay about the same, because the tokens are the same.
+
+**Q: When do you stream a reply, and when not?**
+I stream when a person is reading and the text doesn't need a check first. For JSON, background jobs or checked answers, I wait for the full reply.
+
+**Q: What's the downside of streaming?**
+The user sees the text before I can check it, and a failure can leave half an answer on screen.
+
+**Q: How do you read a streamed reply in code?**
+I pass stream=True, loop over the stream, take delta.content from each chunk, show it, and save it so I have the full reply for the history.
+
+**Q: How do you stream a reply to a browser?**
+With Server-Sent Events. The server keeps one response open and sends each piece as it arrives, then a done message with the token usage.
+
+**Q: The stream breaks halfway. What should the app do?**
+No done message means the reply is incomplete. I tell the user and offer a retry, and the new answer replaces the half one.

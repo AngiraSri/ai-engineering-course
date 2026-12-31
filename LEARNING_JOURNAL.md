@@ -26,7 +26,8 @@ Kept here rather than scattered across entries — otherwise these get written d
 - [ ] **Joining Ep 01–05 into one picture, and remembering it.** Learner's worry on 24 Dec. Start each session with a 2-minute recall that includes one older episode; do the Week 1 review. *(Ep 05)* **28 Dec:** review done, 4 of 7 fully right and 3 mostly.
 - [x] ~~**Imports:** `from package import thing`.~~ *(28 Dec → 30 Dec: all right from memory, twice.)*
 - [ ] **Retry loop with `try / except`** from memory; done with 5 blanks on 28 Dec. *(Ep 06)* **30 Dec:** imports and 6 blanks in 5 minutes, one slip (`.content` instead of `.parsed`). Next: fewer hints. **30 Dec, second time:** no blanks, only the plan in words; structure and imports right, about 6 slips, runs after hints.
-- [ ] **Retry loop, 31 Dec:** goal only, no plan: two rounds, not running. `.create()` instead of `.parse()`, `raise` in the wrong place. Next: go back to a plan in words. *(Ep 09)*
+- [ ] **Retry loop, 31 Dec:** goal only, no plan: two rounds, not running. `.create()` instead of `.parse()`, `raise` in the wrong place. Next: go back to a plan in words. *(Ep 09)* **31 Dec, second time (warm-up 5):** from a plan in words, the retry logic was right; 3 slips (two messages in one `{ }`, the model name, returned `response`), fixed after one round of hints. Next: a shorter plan.
+- [ ] **The streaming loop from memory:** `for chunk in stream`, `chunk.choices[0].delta.content`. 1 of 4 blanks at first, right after hints. *(Ep 10)*
 - [ ] **Python words for C# symbols:** `not` for `!`, `and` / `or`, `!=` for values, `is` only for `None`. *(Ep 09)*
 - [ ] **`.parse()` is not the Responses API.** `.parse()` raises an error on a cut-off; the Responses API returns `status: "incomplete"`. Mixed up in the mock interview. *(30 Dec)*
 - [ ] **Say the term:** context window, regression test set, backoff. Knew the first two ideas, didn't name the second. *(30 Dec)*
@@ -257,3 +258,21 @@ wording fix: `+` joined **lists** today, not strings. "Point first" is visibly b
 **Tutor note on this entry:**
 A 3 is fair: concepts nearer 4 (quiz 4/4), code nearer 2.5. The agent definition given here also fits a chain; what makes it an agent is that
 the model decides the next step, which the learner said correctly in the quiz. The `is_valid` logic came from a blank page and was right.
+
+---
+
+### Episode 10 — Streaming
+**Date:** 2026-12-31 (second session of the day) · **Confidence:** 3 · **Assessment:** [Tier 1](Week2/episode-10-streaming/assessment.md)
+
+**Most useful thing I learned** (shortened):
+> How streaming works. Instead of getting the whole response and then showing it, the one-liner is: loop in the stream, open the chunk, send the text to the browser or print it, save the text. Streaming only reduces time to first token. It does not reduce the cost or the total time.
+
+**Hardest to grasp / still shaky on:**
+> Writing the code.
+
+**On how I'm taught:**
+> The picturization is very good, it came into my mind. I want it like this in every episode. In prompt chaining there's no picture in my mind. Teach first, then I go through the video at 2x speed as a revision.
+
+**Tutor note on this entry:**
+A 3 is fair: concepts nearer 4 (quiz 4/4), code nearer 2.5. The learner said "I'm not getting this" twice, about where `stream` lives and how
+the pieces reach the browser, and both became clear with a picture. The one-line picture is the learner's own. Ep 09 now has one too.

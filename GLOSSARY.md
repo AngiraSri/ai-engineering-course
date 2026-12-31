@@ -169,6 +169,15 @@ The object holding credentials and connection config, through which calls are ma
 ### RAG (Retrieval-Augmented Generation)
 An architecture where relevant documents are retrieved and supplied to an LLM as context, so it can answer questions about data it was never trained on. *(not yet covered in depth — Week 3)*
 
+### Streaming, chunk, delta
+The reply arrives in small pieces (chunks) while it is written; a chunk's `delta` holds only the new text. *(Ep 10)*
+
+### Time to first token (TTFT)
+How long until the first words arrive. Streaming makes this shorter, not the total time. *(Ep 10)*
+
+### Server-Sent Events (SSE)
+One response the server keeps open, writing a small message per piece; how a streamed reply reaches the browser. *(Ep 10)*
+
 ### Vector database
 A database that stores text as numerical vectors and retrieves entries by semantic similarity rather than exact keyword match. The course uses Qdrant; **we are using Azure instead.** *(not yet covered in depth)*
 
