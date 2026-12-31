@@ -60,3 +60,7 @@ Then the version with 6 blanks: 6/6, first try. Checked with three emails and bo
 4. "Split every prompt": no, only a prompt that does several jobs. → Right. Could add the cost: more calls, slower, errors carried forward.
 
 Point first: yes in 3 and 4; in 2 the point came halfway through.
+
+## Reflection
+
+In the [journal](../../LEARNING_JOURNAL.md). **Confidence (1–5):** 3

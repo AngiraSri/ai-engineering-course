@@ -15,8 +15,8 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 
 | | |
 |---|---|
-| **Episodes completed** | 7 |
-| **Current episode** | 🔄 Plan session 9, Ep 09 prompt chaining: ideas 1–3 done, code and quiz left (Ep 08 comes at session 13). Prompt caching finished 30 Dec 2026. Use `gpt-6-luna`: `gpt-4o-mini` shuts down 2027-01-14 |
+| **Episodes completed** | 8 |
+| **Current episode** | ⬜ Next: plan session 10, Ep 10 streaming (Ep 08 comes at session 13). Ep 09 finished 31 Dec 2026. Use `gpt-6-luna`: `gpt-4o-mini` shuts down 2027-01-14 |
 | **Course length** | 8 weeks, ~40–45 episodes |
 | **Started** | 2026-08-01 |
 
@@ -62,7 +62,7 @@ Confidence is rated *after* the coding challenge, never before — see [LEARNING
 |---|---|---|---|---|---|---|
 | 07 | Prompt engineering | ✅ | 1 | 3 | [notes](Week2/episode-07-prompt-engineering/notes.md) | [assessment](Week2/episode-07-prompt-engineering/assessment.md) |
 | — | Reading: prompt caching (plan session 8) | ✅ | 1 | 3–3.5 | [notes](Week2/session-08-prompt-caching/notes.md) | [assessment](Week2/session-08-prompt-caching/assessment.md) |
-| 09 | Prompt chaining (plan session 9) | 🔄 | 1 | — | [source notes](Week2/episode-09-prompt-chaining/source-notes.md) | [resume here](Week2/episode-09-prompt-chaining/assessment.md) |
+| 09 | Prompt chaining (plan session 9) | ✅ | 1 | 3 | [notes](Week2/episode-09-prompt-chaining/notes.md) | [assessment](Week2/episode-09-prompt-chaining/assessment.md) |
 
 ---
 
@@ -94,6 +94,7 @@ See the [rolling revisit list](LEARNING_JOURNAL.md#revisit-list) for specific to
 | 04 | Core call plus text, finish reason and usage from a blank page | 3–3.5 | 🔄 24 Dec: hints needed in the warm-up, then all fields right unaided in `compare_models.py`. 28 Dec: blank page, structure right, 6 slips, runs after hints |
 | 07 | Nested types (`list[Literal[...]]`); type against value; making an object from a class | 3 | ⬜ in the warm-ups |
 | 06 | JSON vs Python object; retry loop with `try / except`; import lines | 3 | ⬜ in the warm-ups |
+| 09 | Turning a clear plan into Python: `not`, `!=`, calling steps in order | 3 | ⬜ in the warm-ups |
 
 ---
 

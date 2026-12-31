@@ -26,6 +26,8 @@ Kept here rather than scattered across entries — otherwise these get written d
 - [ ] **Joining Ep 01–05 into one picture, and remembering it.** Learner's worry on 24 Dec. Start each session with a 2-minute recall that includes one older episode; do the Week 1 review. *(Ep 05)* **28 Dec:** review done, 4 of 7 fully right and 3 mostly.
 - [x] ~~**Imports:** `from package import thing`.~~ *(28 Dec → 30 Dec: all right from memory, twice.)*
 - [ ] **Retry loop with `try / except`** from memory; done with 5 blanks on 28 Dec. *(Ep 06)* **30 Dec:** imports and 6 blanks in 5 minutes, one slip (`.content` instead of `.parsed`). Next: fewer hints. **30 Dec, second time:** no blanks, only the plan in words; structure and imports right, about 6 slips, runs after hints.
+- [ ] **Retry loop, 31 Dec:** goal only, no plan: two rounds, not running. `.create()` instead of `.parse()`, `raise` in the wrong place. Next: go back to a plan in words. *(Ep 09)*
+- [ ] **Python words for C# symbols:** `not` for `!`, `and` / `or`, `!=` for values, `is` only for `None`. *(Ep 09)*
 - [ ] **`.parse()` is not the Responses API.** `.parse()` raises an error on a cut-off; the Responses API returns `status: "incomplete"`. Mixed up in the mock interview. *(30 Dec)*
 - [ ] **Say the term:** context window, regression test set, backoff. Knew the first two ideas, didn't name the second. *(30 Dec)*
 - [ ] **Building the chat history:** add question and reply (`role: "assistant"`) after each call. Can explain it; hasn't written it. Practise before agents. *(Session 8)*
@@ -240,3 +242,18 @@ Taken from the automatic voice record, so some words may be misheard.
 Fair rating. The learner stopped the lesson five times to ask, and each question fixed something real: who does the caching, why it
 is cheaper, how `+` joins lists, how the chain of messages is built, where a chat is stored. The one-go recap was correct. One
 wording fix: `+` joined **lists** today, not strings. "Point first" is visibly better than in the mock interview the same day.
+
+---
+
+### Episode 09 — Prompt chaining
+**Date:** 2026-12-30 and 2026-12-31 · **Confidence:** 3 · **Assessment:** [Tier 1](Week2/episode-09-prompt-chaining/assessment.md)
+
+**Most useful thing I learned** (shortened):
+> What exactly prompt chaining is, and when to go for it and when not: one job, a single prompt is enough; multiple jobs, prompt chaining. And I'm getting the concept of what an agent means: something that can do my task with the multiple required LLM calls.
+
+**Hardest to grasp / still shaky on:**
+> Writing the code. Phrasing the answers properly.
+
+**Tutor note on this entry:**
+A 3 is fair: concepts nearer 4 (quiz 4/4), code nearer 2.5. The agent definition given here also fits a chain; what makes it an agent is that
+the model decides the next step, which the learner said correctly in the quiz. The `is_valid` logic came from a blank page and was right.
